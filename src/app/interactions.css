@@ -1,0 +1,203 @@
+/* Motion and interaction layer. Loaded after globals.css, which defines the palette and base components. */
+
+::selection {
+  background: #e8c36a;
+  color: #4a1220;
+}
+
+/* Themed scrollbar (desktop browsers) */
+html {
+  scrollbar-color: #c9a227 #f8ede3;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f8ede3;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  border: 2px solid #f8ede3;
+  background: linear-gradient(180deg, #e85d04, #c9a227);
+}
+
+/* Toran: the marigold garland hung across a doorway to welcome guests */
+.sv-toran {
+  height: 22px;
+  background-image:
+    radial-gradient(circle at 50% 0, #e85d04 0 6px, transparent 6.5px),
+    radial-gradient(circle at 50% 0, #e8c36a 0 9px, transparent 9.5px),
+    radial-gradient(circle at 50% 0, #6b1d2a 0 2px, transparent 2.5px),
+    linear-gradient(180deg, #c9a227 0 2px, transparent 2px);
+  background-size: 26px 12px, 26px 14px, 13px 22px, 100% 100%;
+  background-position: 0 2px, 0 2px, 6.5px 14px, 0 0;
+  background-repeat: repeat-x;
+  filter: drop-shadow(0 3px 4px rgba(74, 18, 32, 0.18));
+}
+
+/* Cards lift and pick up a warm gold glow */
+.sv-card {
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.sv-card-interactive {
+  cursor: pointer;
+}
+
+.sv-card-interactive:hover,
+.sv-card-interactive:focus-visible {
+  transform: translateY(-6px);
+  border-color: #c9a227;
+  box-shadow:
+    0 22px 40px rgba(74, 18, 32, 0.16),
+    0 0 0 1px rgba(232, 195, 106, 0.55);
+}
+
+.sv-card-interactive:active {
+  transform: translateY(-2px) scale(0.99);
+}
+
+/* A band of light sweeps across primary buttons on hover */
+.sv-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.sv-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 241, 214, 0.45) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.7s ease;
+}
+
+.sv-btn:hover::after {
+  transform: translateX(120%);
+}
+
+.sv-btn:active,
+.sv-btn-outline:active,
+.sv-chip:active {
+  transform: scale(0.96);
+}
+
+.sv-chip:hover {
+  transform: translateY(-2px);
+}
+
+/* Slow drift for hero images */
+@keyframes sv-kenburns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+
+.sv-kenburns {
+  animation: sv-kenburns 7s ease-out both;
+}
+
+/* Fill of the active hero indicator; duration is set inline to match the slide timer */
+@keyframes sv-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.sv-progress-fill {
+  transform-origin: left;
+  animation: sv-progress linear both;
+}
+
+@keyframes sv-spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.sv-spin-slow {
+  animation: sv-spin-slow 60s linear infinite;
+}
+
+@keyframes sv-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.sv-float {
+  animation: sv-float 3.2s ease-in-out infinite;
+}
+
+/* Loading placeholder with a moving sheen */
+@keyframes sv-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.sv-skeleton {
+  border-radius: 1rem;
+  background: linear-gradient(90deg, #f8ede3 25%, #fff1d6 37%, #f8ede3 63%);
+  background-size: 200% 100%;
+  animation: sv-shimmer 1.4s ease infinite;
+}
+
+/* Icon medallion used on value cards */
+.sv-medallion {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  margin-inline: auto;
+  border-radius: 999px;
+  border: 1.5px solid #c9a227;
+  background: radial-gradient(circle at 30% 25%, #fffdf8, #fff1d6 70%);
+  box-shadow:
+    inset 0 0 0 4px #fff8f0,
+    inset 0 0 0 5px rgba(201, 162, 39, 0.45),
+    0 8px 16px rgba(74, 18, 32, 0.1);
+  transition: transform 0.5s ease;
+}
+
+.group:hover .sv-medallion {
+  transform: rotate(-8deg) scale(1.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .sv-kenburns,
+  .sv-spin-slow,
+  .sv-float,
+  .sv-skeleton,
+  .sv-progress-fill {
+    animation: none;
+  }
+
+  .sv-card,
+  .sv-card-interactive:hover,
+  .sv-chip:hover,
+  .sv-btn::after {
+    transition: none;
+    transform: none;
+  }
+}

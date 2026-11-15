@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
 import SectionHeading from '@/components/common/SectionHeading';
 
@@ -33,27 +34,10 @@ const faqData: FAQItem[] = [
 ];
 
 export default function FreqQuestion() {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
-
-  const toggleAccordion = (index: number) => {
-    setOpenIndex(openIndex === index ? null : index);
-  };
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <div className="py-16 px-4 relative overflow-hidden">
-      {/* Background Decorative Images */}
-      {/* <div className="absolute left-0 top-0 w-full h-full pointer-events-none z-0">
-
-        <Image
-            src="/images/decorative/mandala-icon-top.png"
-            alt="mandala bg"
-            width={1100}
-            height={106}
-            className="absolute left-1/2 top-0 transform -translate-x-1/2 opacity-20"
-        />
-      </div> */}
-
-      {/* Content */}
+    <div className="relative overflow-hidden px-4 py-16">
       <div className="relative z-10">
         <SectionHeading
           className="mb-12"
@@ -61,30 +45,55 @@ export default function FreqQuestion() {
           title="Frequently Asked Questions"
         />
         <div className="mx-auto max-w-3xl space-y-4">
-          {faqData.map((item, index) => (
-            <div key={index} className="sv-card overflow-hidden">
-              <button
-                onClick={() => toggleAccordion(index)}
-                className={`flex w-full items-center justify-between px-6 py-4 text-left transition-colors ${
-                  openIndex === index ? 'bg-cream' : 'bg-ivory'
-                } hover:bg-cream`}
+          {faqData.map((item, index) => {
+            const isOpen = openIndex === index;
+            return (
+              <div
+                key={index}
+                className={`sv-card overflow-hidden ${isOpen ? 'border-gold shadow-[0_16px_34px_rgba(74,18,32,0.12)]' : ''}`}
               >
-                <span className="pr-4 font-medium text-ink">
-                  {item.question}
-                </span>
-                <ChevronDown
-                  className={`h-5 w-5 flex-shrink-0 text-saffron transition-transform ${
-                    openIndex === index ? 'rotate-180' : ''
-                  }`}
-                />
-              </button>
-              {openIndex === index && (
-                <div className="border-t border-gold/30 bg-parchment px-6 py-4">
-                  <p className="text-ink-muted">{item.answer}</p>
-                </div>
-              )}
-            </div>
-          ))}
+                <button
+                  type="button"
+                  onClick={() => setOpenIndex(isOpen ? null : index)}
+                  aria-expanded={isOpen}
+                  aria-controls={`faq-panel-${index}`}
+                  className={`flex w-full items-center gap-4 px-5 py-4 text-left transition-colors sm:px-6 ${
+                    isOpen ? 'bg-cream' : 'bg-ivory'
+                  } hover:bg-cream`}
+                >
+                  <span
+                    className={`grid h-8 w-8 flex-shrink-0 place-items-center rounded-full border text-sm font-semibold transition-colors ${
+                      isOpen ? 'border-saffron bg-saffron text-ivory' : 'border-gold/60 bg-ivory text-maroon'
+                    }`}
+                  >
+                    {index + 1}
+                  </span>
+                  <span className="flex-1 font-medium text-ink">{item.question}</span>
+                  <ChevronDown
+                    className={`h-5 w-5 flex-shrink-0 text-saffron transition-transform duration-300 ${
+                      isOpen ? 'rotate-180' : ''
+                    }`}
+                  />
+                </button>
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      id={`faq-panel-${index}`}
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                      className="overflow-hidden"
+                    >
+                      <p className="border-t border-gold/30 bg-parchment px-5 py-4 text-ink-muted sm:px-6 sm:pl-[4.5rem]">
+                        {item.answer}
+                      </p>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            );
+          })}
         </div>
       </div>
     </div>

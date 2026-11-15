@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Outfit } from "next/font/google";
 import "./globals.css";
+import "./interactions.css";
 import Header from "@/components/common/Header";
 import Footer from "@/components/common/Footer";
+import { BackToTop, MotionProvider, ScrollProgress } from "@/components/common/PageEffects";
 
 const displayFont = Cormorant_Garamond({
   variable: "--font-display",
@@ -30,9 +32,14 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${displayFont.variable} ${bodyFont.variable} antialiased`}>
-        <Header />
-        <main>{children}</main>
-        <Footer />
+        <MotionProvider>
+          <ScrollProgress />
+          <Header />
+          <div className="sv-toran" aria-hidden="true" />
+          <main>{children}</main>
+          <Footer />
+          <BackToTop />
+        </MotionProvider>
       </body>
     </html>
   );

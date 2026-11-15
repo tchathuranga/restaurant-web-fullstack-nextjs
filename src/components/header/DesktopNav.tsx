@@ -17,7 +17,9 @@ export default function DesktopNav({ menu }: { menu: HeaderMenu }) {
           className="sv-btn-outline text-sm"
         >
           <ClockIcon className="w-4 h-4" />
-          <span>Find out our opening hours</span>
+          {/* The long label collides with the centre links on narrower laptops */}
+          <span className="hidden xl:inline">Find out our opening hours</span>
+          <span className="xl:hidden">Opening hours</span>
         </button>
 
         {menu.showOpeningHours && (
