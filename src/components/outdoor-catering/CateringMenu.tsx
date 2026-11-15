@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import ItemContainer from "../common/ItemContainer";
-import { fetchAllItems } from "@/services/ItemService";
-import { ItemProps } from "@/interfaces/Items";
-import SectionHeading from "../common/SectionHeading";
+import ItemContainer from "@/components/common/ItemContainer";
+import { fetchAllItems } from "@/services/itemService";
+import { ItemProps } from "@/types/item";
+import SectionHeading from "@/components/common/SectionHeading";
 
 export default function CateringMenu() {
   const [selectedDish, setSelectedDish] = useState(0);
@@ -25,8 +25,8 @@ export default function CateringMenu() {
         } else {
           setError(result.error || "Failed to fetch items");
         }
-      } catch (err: any) {
-        setError(err.message || "Failed to fetch items");
+      } catch (err) {
+        setError(err instanceof Error && err.message ? err.message : "Failed to fetch items");
       } finally {
         setLoading(false);
       }

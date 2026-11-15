@@ -1,7 +1,7 @@
 import { Lora, Noto_Sans } from "next/font/google";
 import { MapPin, Clock } from "lucide-react";
 import Link from "next/link";
-import { VacancyProps } from "@/interfaces/vacancy";
+import { VacancyProps } from "@/types/vacancy";
 
 
 const lora = Lora({

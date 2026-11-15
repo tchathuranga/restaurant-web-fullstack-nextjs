@@ -1,4 +1,4 @@
-import { BranchProps } from "@/interfaces/branch";
+import { BranchProps } from "@/types/branch";
 
 // Used until branches are added from the dashboard
 export const DEFAULT_BRANCHES: BranchProps[] = [

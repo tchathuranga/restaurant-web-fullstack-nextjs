@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import { Caveat } from 'next/font/google';
-import { PaisleyCorner } from './IndianMotifs';
+import { PaisleyCorner } from '@/components/common/IndianMotifs';
 
 const caveat = Caveat({
   weight: ['400', '500', '600', '700'],

@@ -2,8 +2,7 @@
 
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
-import Image from "next/image";
-import SectionHeading from '../common/SectionHeading';
+import SectionHeading from '@/components/common/SectionHeading';
 
 interface FAQItem {
   question: string;

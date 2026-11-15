@@ -8,7 +8,7 @@ import ApplyJob from "@/components/join-the-team/ApplyJob";
 import WhyJoinUs from "@/components/join-the-team/WhyJoinUs";
 import { useEffect, useState } from "react";
 import { getVacancyById } from "@/services/vacancyService";
-import { VacancyProps } from "@/interfaces/vacancy";
+import { VacancyProps } from "@/types/vacancy";
 import { use } from "react";
 
 const lora = Lora({

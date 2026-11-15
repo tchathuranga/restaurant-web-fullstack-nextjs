@@ -1,4 +1,4 @@
-import { FoodMenuItemsProps } from "@/interfaces/header";
+import { FoodMenuItemsProps } from "@/types/header";
 
 export const NAVIGATION_LINKS = [
     { name: 'Outdoor Catering', href: '/outdoor-catering' },

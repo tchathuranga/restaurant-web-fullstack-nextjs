@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import React from 'react';
 import { Noto_Sans, Lora } from 'next/font/google';
-import { GalleryImage, IGallery } from '@/interfaces/gallery';
+import { IGallery } from '@/types/gallery';
 
 const notoSans = Noto_Sans({
   weight: ['300', '400', '500', '600', '700'],

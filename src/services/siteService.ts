@@ -1,27 +1,8 @@
-import { BranchProps } from "@/interfaces/branch";
+import { BranchProps } from '@/types/branch';
+import { FRESH, request } from '@/services/apiClient';
 
-export interface ApiResponse<T> {
-  success: boolean;
-  data?: T;
-  error?: string;
-}
+// Banner images keyed by page
+export const getBanners = () =>
+  request<Record<string, string[]>>('/api/banners', 'Failed to fetch banners', FRESH);
 
-// GET banner images keyed by page
-export async function getBanners(): Promise<ApiResponse<Record<string, string[]>>> {
-  try {
-    const response = await fetch('/api/banners', { cache: 'no-store' });
-    return response.json();
-  } catch (error) {
-    return { success: false, error: "Failed to fetch banners" };
-  }
-}
-
-// GET all branches
-export async function getBranches(): Promise<ApiResponse<BranchProps[]>> {
-  try {
-    const response = await fetch('/api/branches', { cache: 'no-store' });
-    return response.json();
-  } catch (error) {
-    return { success: false, error: "Failed to fetch branches" };
-  }
-}
+export const getBranches = () => request<BranchProps[]>('/api/branches', 'Failed to fetch branches', FRESH);

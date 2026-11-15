@@ -4,9 +4,8 @@ import ManagedBanner from "@/components/common/ManagedBanner";
 import WhatsNewSection from "@/components/news-feed/WhatsNewSection";
 import { Lora, Noto_Sans } from "next/font/google";
 import SlideUpSection from "@/components/common/SlideUpSection";
-import { newsItems } from "@/const/news";
 import { useEffect, useState } from "react";
-import { NewsProps } from "@/interfaces/news";
+import { NewsProps } from "@/types/news";
 import { getAllNews } from "@/services/newsService";
 
 const lora = Lora({
@@ -37,8 +36,8 @@ export default function NewsFeed() {
               setError(result.error || "Failed to fetch News");
               setLoading(false);
             }
-          } catch (err: any) {
-            setError(err.message || "Failed to fetch News");
+          } catch (err) {
+            setError(err instanceof Error && err.message ? err.message : "Failed to fetch News");
           } finally {
             setLoading(false);
           }

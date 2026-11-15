@@ -10,9 +10,9 @@ import Promotions from "@/components/home/Promotions";
 import { Kalam } from "next/font/google";
 import SlideUpSection from "@/components/common/SlideUpSection";
 import { getAllNews } from "@/services/newsService";
-import { NewsProps } from "@/interfaces/news";
-import { getAllPromotions } from "@/services/promotionServices";
-import { PromotionProps } from "@/interfaces/promotions";
+import { NewsProps } from "@/types/news";
+import { getAllPromotions } from "@/services/promotionService";
+import { PromotionProps } from "@/types/promotion";
 
 const kalam = Kalam({
   weight: ["300", "400", "700"],
@@ -40,8 +40,8 @@ export default function Home() {
           setError(result.error || "Failed to fetch News");
           setLoading(false);
         }
-      } catch (err: any) {
-        setError(err.message || "Failed to fetch News");
+      } catch (err) {
+        setError(err instanceof Error && err.message ? err.message : "Failed to fetch News");
       } finally {
         setLoading(false);
       }
@@ -55,7 +55,6 @@ export default function Home() {
         setPromotionsLoading(true);
         setPromotionError("");
         const response = await getAllPromotions();
-        console.log("Gallery fetch response:", response);
         if (response.success && response.data) {
           setPromotionImage(response.data);
         } else {

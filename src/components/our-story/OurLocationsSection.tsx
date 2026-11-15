@@ -3,7 +3,7 @@
 import { Lora, Noto_Sans } from "next/font/google";
 import { MapPin, Clock, Phone, ChevronLeft, ChevronRight } from "lucide-react";
 import { useRef, useState, useEffect } from "react";
-import { useBranches } from "@/components/common/useBranches";
+import { useBranches } from "@/hooks/useBranches";
 
 const lora = Lora({
     weight: ['400', '500', '600', '700'],

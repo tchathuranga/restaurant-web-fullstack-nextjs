@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Outfit } from "next/font/google";
 import "./globals.css";
-import Header from "../components/common/Header";
+import Header from "@/components/common/Header";
 import Footer from "@/components/common/Footer";
 
 const displayFont = Cormorant_Garamond({

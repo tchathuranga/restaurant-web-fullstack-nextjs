@@ -10,8 +10,8 @@ import {
   MapPin,
 } from "lucide-react";
 import Link from "next/link";
-import { useBranches } from "@/components/common/useBranches";
-import { shortBranchName } from "@/const/branches";
+import { useBranches } from "@/hooks/useBranches";
+import { shortBranchName } from "@/constants/branches";
 
 const notoSans = Noto_Sans({
   weight: ["300", "400", "500", "600", "700"],

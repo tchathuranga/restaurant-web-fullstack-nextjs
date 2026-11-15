@@ -7,11 +7,11 @@ import { Menu, ShoppingBag, X } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import {
   NAVIGATION_LINKS,
-} from "@/const/headerContens";
+} from "@/constants/headerContent";
 import { getAllNews } from "@/services/newsService";
-import { NewsProps } from "@/interfaces/news";
-import { useBranches } from "@/components/common/useBranches";
-import { useMenuCategories } from "@/components/common/useMenuCategories";
+import { NewsProps } from "@/types/news";
+import { useBranches } from "@/hooks/useBranches";
+import { useMenuCategories } from "@/hooks/useMenuCategories";
 
 type OrderOption = "Uber" | "PickMe";
 
@@ -47,15 +47,10 @@ const Header = () => {
 
   useEffect(() => {
     const fetchData = async () => {
-      try {
-        const result = await getAllNews();
-        if (result.success) {
-          setNewsData(result.data || []);
-        } else {
-          console.log("Failed to fetch News");
-        }
-      } catch (err: any) {
-        console.log("Failed to fetch News");
+      // The news strip is optional, so a failed fetch just leaves it empty
+      const result = await getAllNews();
+      if (result.success) {
+        setNewsData(result.data || []);
       }
     };
 

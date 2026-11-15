@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
-import { prisma } from '@/lib/prisma';
+import { errorMessage } from '@/server/http';
+import { prisma } from '@/server/prisma';
 
 export const dynamic = 'force-dynamic';
 
@@ -12,9 +13,9 @@ export async function GET() {
     });
     const data = rows.map((c) => ({ name: c.name, subcategories: c.subcategories.map((s) => s.name) }));
     return NextResponse.json({ success: true, data }, { status: 200 });
-  } catch (error: any) {
+  } catch (error) {
     return NextResponse.json(
-      { success: false, error: error.message || 'Failed to fetch categories' },
+      { success: false, error: errorMessage(error, 'Failed to fetch categories') },
       { status: 500 }
     );
   }

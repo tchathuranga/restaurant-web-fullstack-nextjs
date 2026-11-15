@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
-import { prisma, withLegacyId } from '@/lib/prisma';
-import { getSubcategory } from '@/const/itemSubcategories';
+import { prisma, withLegacyId } from '@/server/prisma';
+import { getSubcategory } from '@/constants/itemSubcategories';
 
 export const dynamic = 'force-dynamic';
 

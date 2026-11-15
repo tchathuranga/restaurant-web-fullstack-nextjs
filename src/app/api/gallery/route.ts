@@ -1,7 +1,8 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { prisma, withLegacyId } from '@/lib/prisma';
+import { NextResponse } from 'next/server';
+import { errorMessage } from '@/server/http';
+import { prisma, withLegacyId } from '@/server/prisma';
 
-export async function GET(request: NextRequest) {
+export async function GET() {
   try {
     const galleryItems = await prisma.gallery.findMany({ orderBy: { createdAt: 'desc' } });
     return NextResponse.json(
@@ -11,11 +12,11 @@ export async function GET(request: NextRequest) {
       },
       { status: 200 }
     );
-  } catch (error: any) {
+  } catch (error) {
     return NextResponse.json(
       {
         success: false,
-        error: error.message || 'Failed to fetch gallery items',
+        error: errorMessage(error, 'Failed to fetch gallery items'),
       },
       { status: 500 }
     );
