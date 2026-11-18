@@ -143,9 +143,6 @@ export default function SubcategoryShowcase({
                         image={item.image}
                         title={item.title}
                         imageAlt={item.imageAlt}
-                        description={item.description}
-                        price={item.price}
-                        category={item.subcategory || item.category}
                       />
                     </motion.div>
                   ))}
