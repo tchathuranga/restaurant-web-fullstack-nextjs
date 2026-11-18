@@ -6,8 +6,9 @@ interface PromotionsProps {
 
 export default function Promotions({ image }: PromotionsProps) {
   return (
-    <div className="relative w-full max-h-[95vh] sm:max-h-[80vh] overflow-hidden">
-      {/* Image Container */}
+    <div className="relative w-full max-h-[80vh] overflow-hidden">
+      {/* Promotions are posters with text on them, so they are never cropped: the whole image
+          shows at its own shape and is only scaled down when it is taller than the screen */}
       <div className="relative w-full h-auto">
         <Image
           src={image}
@@ -15,7 +16,8 @@ export default function Promotions({ image }: PromotionsProps) {
           width={1920}
           height={1080}
           priority
-          className="w-full h-auto object-cover sm:object-contain max-h-[95vh] sm:max-h-[80vh] min-h-[60vh] sm:min-h-auto"
+          sizes="100vw"
+          className="w-full h-auto max-h-[80vh] object-contain"
         />
       </div>
     </div>

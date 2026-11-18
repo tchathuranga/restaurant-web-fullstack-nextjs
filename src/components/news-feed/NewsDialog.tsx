@@ -64,7 +64,7 @@ const NewsDialog = ({
 
       {/* Dialog Content with gradient, border, and animation */}
       <div 
-        className="sv-card animate-modalIn relative z-10 max-h-[90vh] w-full max-w-2xl overflow-y-auto"
+        className="sv-card animate-modalIn relative z-10 max-h-[90dvh] w-full max-w-2xl overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}
@@ -91,13 +91,13 @@ const NewsDialog = ({
 
           {/* Title */}
           <h2 
-            className={`sv-heading mb-4 text-center text-2xl md:mb-6 md:text-3xl ${lora.className}`}
+            className={`sv-heading mb-4 break-words text-center text-2xl md:mb-6 md:text-3xl ${lora.className}`}
           >
             {title}
           </h2>
 
           <div 
-              className={`text-justify text-base leading-relaxed text-ink-muted md:text-lg ${notoSans.className}`}
+              className={`w-full break-words text-base leading-relaxed text-ink-muted md:text-justify md:text-lg ${notoSans.className}`}
               dangerouslySetInnerHTML={{ __html: description }}
             />
           <button

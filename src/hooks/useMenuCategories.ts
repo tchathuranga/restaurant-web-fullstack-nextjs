@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { FOOD_MENU_ITEMS } from "@/const/headerContens";
-import { SUBCATEGORY_ORDER } from "@/const/itemSubcategories";
+import { FOOD_MENU_ITEMS } from "@/constants/headerContent";
+import { SUBCATEGORY_ORDER } from "@/constants/itemSubcategories";
 
 export interface MenuCategory {
   name: string;

@@ -1,6 +1,6 @@
 import { DollarSign, TrendingUp, Users } from "lucide-react";
-import SectionHeading from "../common/SectionHeading";
-import { PaisleyCorner } from "../common/IndianMotifs";
+import SectionHeading from "@/components/common/SectionHeading";
+import { PaisleyCorner } from "@/components/common/IndianMotifs";
 
 const features = [
     {

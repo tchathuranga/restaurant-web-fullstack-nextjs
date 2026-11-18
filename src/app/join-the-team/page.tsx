@@ -7,7 +7,7 @@ import FutureJobs from "@/components/join-the-team/FutureJobs";
 import WhyJoinUs from "@/components/join-the-team/WhyJoinUs";
 import SlideUpSection from "@/components/common/SlideUpSection";
 import { useEffect, useState } from "react";
-import { VacancyProps } from "@/interfaces/vacancy";
+import { VacancyProps } from "@/types/vacancy";
 import { getAllVacancies } from "@/services/vacancyService";
 
 const lora = Lora({
@@ -55,7 +55,7 @@ export default function JoinTheTeam() {
       />
 
       {loading && (
-        <div className="p-8 min-w-125">
+        <div className="p-8 text-center">
           <p>Loading vacancy details...</p>
         </div>
       )}

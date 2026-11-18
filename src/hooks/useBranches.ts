@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { BranchProps } from "@/interfaces/branch";
-import { DEFAULT_BRANCHES } from "@/const/branches";
+import { BranchProps } from "@/types/branch";
+import { DEFAULT_BRANCHES } from "@/constants/branches";
 import { getBranches } from "@/services/siteService";
 
 // Branches managed in the dashboard; falls back to the built-in list when none are stored

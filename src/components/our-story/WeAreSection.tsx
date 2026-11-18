@@ -1,8 +1,8 @@
 'use client';
 
 import Image from 'next/image';
-import { useBranches } from '@/components/common/useBranches';
-import { shortBranchName, joinNames } from '@/const/branches';
+import { useBranches } from '@/hooks/useBranches';
+import { shortBranchName, joinNames } from '@/constants/branches';
 import { Noto_Sans, Lora } from 'next/font/google';
 
 const notoSans = Noto_Sans({

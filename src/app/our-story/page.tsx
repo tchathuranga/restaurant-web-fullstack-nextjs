@@ -7,8 +7,8 @@ import GallerySection from "@/components/our-story/GallerySection";
 import { Lora, Noto_Sans } from "next/font/google";
 import SlideUpSection from "@/components/common/SlideUpSection";
 import { useEffect, useState } from "react";
-import { IGallery } from "@/interfaces/gallery";
-import { getAllGalleryItems } from "@/services/gallaryService";
+import { IGallery } from "@/types/gallery";
+import { getAllGalleryItems } from "@/services/galleryService";
 
 const lora = Lora({
   weight: ["400", "500", "600", "700"],
@@ -30,7 +30,6 @@ export default function OurStory() {
       setLoading(true);
       setError("");
       const response = await getAllGalleryItems();
-      console.log("Gallery fetch response:", response);
       if (response.success && response.data) {
         setImageData(response.data);
       } else {

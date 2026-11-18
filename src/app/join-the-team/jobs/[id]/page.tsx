@@ -8,7 +8,7 @@ import ApplyJob from "@/components/join-the-team/ApplyJob";
 import WhyJoinUs from "@/components/join-the-team/WhyJoinUs";
 import { useEffect, useState } from "react";
 import { getVacancyById } from "@/services/vacancyService";
-import { VacancyProps } from "@/interfaces/vacancy";
+import { VacancyProps } from "@/types/vacancy";
 import { use } from "react";
 
 const lora = Lora({
@@ -105,7 +105,7 @@ export default function JobDetailPage({ params }: PageProps) {
         </Link>
 
         {loading && (
-          <div className="p-8 min-w-125">
+          <div className="p-8 text-center">
             <p>Loading vacancy details...</p>
           </div>
         )}
@@ -114,7 +114,7 @@ export default function JobDetailPage({ params }: PageProps) {
           {/* Job Title - Centered */}
           <div className="text-center mb-6">
             <h1
-              className={`sv-heading text-3xl md:text-4xl ${lora.className}`}
+              className={`sv-heading break-words text-3xl md:text-4xl ${lora.className}`}
             >
               {vacancyData.title}
             </h1>
@@ -139,7 +139,7 @@ export default function JobDetailPage({ params }: PageProps) {
           {/* Introductory Text */}
           {vacancyData.description && (
             <div
-              className={`text-justify text-base leading-relaxed text-ink-muted md:px-10 md:text-lg lg:px-50 ${notoSans.className}`}
+              className={`mx-auto max-w-3xl break-words text-base leading-relaxed text-ink-muted md:text-justify md:text-lg ${notoSans.className}`}
               dangerouslySetInnerHTML={{ __html: vacancyData.description }}
             />
           )}

@@ -1,5 +1,5 @@
 import EventCardContainer from "./EventCardContainer";
-import SectionHeading from "../common/SectionHeading";
+import SectionHeading from "@/components/common/SectionHeading";
 
 export default function EventCatering() {
 

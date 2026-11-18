@@ -1,36 +1,8 @@
-import { VacancyProps } from "@/interfaces/vacancy";
-
-export interface ApiResponse<T> {
-  success: boolean;
-  data?: T;
-  error?: string;
-  message?: string;
-}
+import { VacancyProps } from '@/types/vacancy';
+import { request } from '@/services/apiClient';
 
 const BASE_URL = '/api/vacancy';
 
-// GET all vacancies
-export async function getAllVacancies(): Promise<ApiResponse<VacancyProps[]>> {
-  try {
-    const response = await fetch(BASE_URL);
-    return response.json();
-  } catch (error: any) {
-    return {
-      success: false,
-      error: error.message || 'Failed to fetch vacancies',
-    };
-  } 
-}
+export const getAllVacancies = () => request<VacancyProps[]>(BASE_URL, 'Failed to fetch vacancies');
 
-// GET single vacancy
-export async function getVacancyById(id: string): Promise<ApiResponse<VacancyProps>> {
-  try {
-    const response = await fetch(`${BASE_URL}/${id}`);
-    return response.json();
-  } catch (error: any) {
-    return {
-      success: false,
-      error: error.message || 'Failed to fetch vacancy',
-    };
-  }
-}
+export const getVacancyById = (id: string) => request<VacancyProps>(`${BASE_URL}/${id}`, 'Failed to fetch vacancy');

@@ -1,5 +1,5 @@
 import CardContainer, { Card } from './CardContainer';
-import SectionHeading from '../common/SectionHeading';
+import SectionHeading from '@/components/common/SectionHeading';
 
 const cards: Card[] = [
   {

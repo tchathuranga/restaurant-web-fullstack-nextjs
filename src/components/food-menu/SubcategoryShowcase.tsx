@@ -4,9 +4,9 @@ import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { Lora, Noto_Sans, Caveat } from "next/font/google";
-import ItemContainer from "../common/ItemContainer";
-import { ItemProps } from "@/interfaces/Items";
-import { LotusIcon, OrnamentDivider, PaisleyCorner } from "./IndianMotifs";
+import ItemContainer from "@/components/common/ItemContainer";
+import { ItemProps } from "@/types/item";
+import { LotusIcon, OrnamentDivider } from "@/components/common/IndianMotifs";
 
 const lora = Lora({
   weight: ["400", "500", "600", "700"],

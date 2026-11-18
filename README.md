@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sri Vihar Website
 
-## Getting Started
+Public website for the Sri Vihar restaurant: menu, news, promotions, gallery, branches, vacancies and contact forms. Content is managed in the separate dashboard app, which shares this database.
 
-First, run the development server:
+Built with Next.js 16 (App Router), React 19, Tailwind CSS 4, Prisma 7 and MariaDB/MySQL. Form emails are sent through Resend.
+
+## Getting started
+
+```bash
+npm install
+```
+
+Copy `.env.example` to `.env.local` and fill in the values. The tables are created from the dashboard repo (`npm run db:deploy` there).
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Script | What it does |
+|---|---|
+| `npm run dev` | Development server |
+| `npm run build` | Production build (webpack, raised memory limit) |
+| `npm start` | Runs the production build through `server.js` (used by cPanel) |
+| `npm run lint` | ESLint |
 
-## Learn More
+## Project structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+prisma/              Schema only; migrations live in the dashboard repo
+server.js            Startup file for cPanel's Node.js app runner
+src/
+  app/               Pages and API routes
+    api/             Read-only data endpoints and the three form-email endpoints
+  components/        UI, grouped by page (common, home, food-menu, ...)
+  constants/         Navigation, built-in branches and subcategory tables
+  hooks/             Shared client hooks (branches, menu categories)
+  server/            Server-only code: database, mailer, error helper
+  services/          Browser-side API calls, all through apiClient.ts
+  types/             Shared TypeScript types
+  generated/         Prisma client (generated, not committed)
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Rules of thumb:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Code in `src/server` must never be imported by a client component.
+- Components load data through `src/services` or a hook. The form components post directly to their email endpoint.
+- Form emails go through `src/server/mailer.ts`, which escapes visitor input.
 
-## Deploy on Vercel
+## Email
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The contact and job forms email `SEND_EMAIL_TO`. If `RESEND_API_KEY` or `SEND_EMAIL_TO` is missing, the forms return an error. Resend only delivers from a verified domain, so set `RESEND_FROM` to an address on a domain you verified there.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Database
+
+The Prisma schema is duplicated from the dashboard repo. Keep the two copies identical.

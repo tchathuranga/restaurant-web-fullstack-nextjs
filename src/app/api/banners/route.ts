@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
-import { prisma } from '@/lib/prisma';
+import { errorMessage } from '@/server/http';
+import { prisma } from '@/server/prisma';
 
 export const dynamic = 'force-dynamic';
 
@@ -12,9 +13,9 @@ export async function GET() {
       data[banner.page] = banner.images as string[];
     }
     return NextResponse.json({ success: true, data }, { status: 200 });
-  } catch (error: any) {
+  } catch (error) {
     return NextResponse.json(
-      { success: false, error: error.message || 'Failed to fetch banners' },
+      { success: false, error: errorMessage(error, 'Failed to fetch banners') },
       { status: 500 }
     );
   }

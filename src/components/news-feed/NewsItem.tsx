@@ -54,17 +54,17 @@ const NewsItem = ({
         </div>
 
         {/* Right side - Content */}
-        <div className="w-full md:w-1/2 lg:w-3/5 flex flex-col py-10 justify-center md:justify-start">
+        <div className="w-full md:w-1/2 lg:w-3/5 flex flex-col py-2 justify-center md:justify-start md:py-10">
           {/* Title */}
           <h3
-            className={`sv-heading mb-3 text-xl sm:text-2xl md:mb-4 ${lora.className}`}
+            className={`sv-heading mb-3 break-words text-xl sm:text-2xl md:mb-4 ${lora.className}`}
           >
             {title}
           </h3>
 
           {/* Description */}
           <div
-            className={`mb-4 line-clamp-3 text-sm leading-relaxed text-ink-muted md:mb-5 md:text-base ${notoSans.className}`}
+            className={`mb-4 line-clamp-3 break-words text-sm leading-relaxed text-ink-muted md:mb-5 md:text-base ${notoSans.className}`}
             dangerouslySetInnerHTML={{ __html: description }}
           />
 

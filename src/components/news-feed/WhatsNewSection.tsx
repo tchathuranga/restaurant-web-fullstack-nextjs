@@ -1,6 +1,6 @@
 import { Lora } from 'next/font/google';
 import NewsItem from './NewsItem';
-import { NewsProps } from '@/interfaces/news';
+import { NewsProps } from '@/types/news';
 
 const lora = Lora({
   weight: ['400', '500', '600', '700'],

@@ -1,12 +1,11 @@
 "use client";
 
 import { MutableRefObject } from "react";
-import Image from "next/image";
 import { Lora, Noto_Sans, Caveat } from "next/font/google";
-import { ItemProps } from "@/interfaces/Items";
-import { getSubcategory } from "@/const/itemSubcategories";
+import { ItemProps } from "@/types/item";
+import { getSubcategory } from "@/constants/itemSubcategories";
 import SubcategoryShowcase from "./SubcategoryShowcase";
-import { MandalaRing, OrnamentDivider, PaisleyCorner } from "./IndianMotifs";
+import { MandalaRing, OrnamentDivider } from "@/components/common/IndianMotifs";
 
 const lora = Lora({
   weight: ["400", "500", "600", "700"],

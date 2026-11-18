@@ -1,7 +1,7 @@
 import { Lora, Noto_Sans } from "next/font/google";
 import { MapPin, Clock } from "lucide-react";
 import Link from "next/link";
-import { VacancyProps } from "@/interfaces/vacancy";
+import { VacancyProps } from "@/types/vacancy";
 
 
 const lora = Lora({
@@ -31,11 +31,12 @@ export default function CurrentJobs({ JobData }: CurrentJobsProps) {
           Current Job Openings
         </h2>
 
-        <div className="flex flex-col md:flex-row gap-6 md:gap-4 lg:gap-6 justify-center items-stretch px-4 md:px-8">
+        {/* Rows of two on tablets and three on laptops; a short last row stays centred */}
+        <div className="flex flex-wrap justify-center items-stretch gap-6">
           {JobData.map((job, index) => (
             <div
               key={index}
-              className="sv-card mx-auto flex max-w-sm flex-1 flex-col p-6 md:max-w-none"
+              className="sv-card flex w-full max-w-md flex-col p-6 sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]"
             >
               <h3
                 className={`sv-heading mb-4 ${notoSans.className}`}
@@ -63,10 +64,10 @@ export default function CurrentJobs({ JobData }: CurrentJobsProps) {
               </div>
 
               <div
-                className={`mb-4 line-clamp-3 text-justify text-sm leading-relaxed text-ink-muted md:mb-5 md:text-base ${notoSans.className}`}
+                className={`mb-4 line-clamp-3 break-words text-sm leading-relaxed text-ink-muted md:mb-5 md:text-base ${notoSans.className}`}
                 dangerouslySetInnerHTML={{ __html: job.description }}
               />
-              <Link href={`/join-the-team/jobs/${job._id}`}>
+              <Link href={`/join-the-team/jobs/${job._id}`} className="mt-auto">
                 <button
                   className={`sv-btn-outline w-full ${notoSans.className}`}
                   style={{ fontSize: "16px" }}

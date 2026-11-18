@@ -2,10 +2,10 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import ItemContainer from "../common/ItemContainer";
-import { ItemProps } from "@/interfaces/Items";
-import { fetchAllItems } from "@/services/ItemService";
-import SectionHeading from "../common/SectionHeading";
+import ItemContainer from "@/components/common/ItemContainer";
+import { ItemProps } from "@/types/item";
+import { fetchAllItems } from "@/services/itemService";
+import SectionHeading from "@/components/common/SectionHeading";
 
 const PopularDishes = () => {
   const [selectedDish, setSelectedDish] = useState(0);
@@ -26,8 +26,8 @@ const PopularDishes = () => {
         } else {
           setError(result.error || "Failed to fetch items");
         }
-      } catch (err: any) {
-        setError(err.message || "Failed to fetch items");
+      } catch (err) {
+        setError(err instanceof Error && err.message ? err.message : "Failed to fetch items");
       } finally {
         setLoading(false);
       }

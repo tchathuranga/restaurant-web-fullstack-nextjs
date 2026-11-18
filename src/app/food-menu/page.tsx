@@ -6,10 +6,10 @@ import ManagedBanner from "@/components/common/ManagedBanner";
 import { Lora, Noto_Sans } from "next/font/google";
 import FilterBar from "@/components/food-menu/FilterBar";
 import Dishes from "@/components/food-menu/Dishes";
-import { useMenuCategories } from "@/components/common/useMenuCategories";
-import { ItemProps } from "@/interfaces/Items";
-import { fetchAllItems } from "@/services/ItemService";
-import { getSubcategory } from "@/const/itemSubcategories";
+import { useMenuCategories } from "@/hooks/useMenuCategories";
+import { ItemProps } from "@/types/item";
+import { fetchAllItems } from "@/services/itemService";
+import { getSubcategory } from "@/constants/itemSubcategories";
 
 const lora = Lora({
   weight: ["400", "500", "600", "700"],
@@ -45,8 +45,8 @@ function FoodMenuContent() {
         } else {
           setError(result.error || "Failed to fetch items");
         }
-      } catch (err: any) {
-        setError(err.message || "Failed to fetch items");
+      } catch (err) {
+        setError(err instanceof Error && err.message ? err.message : "Failed to fetch items");
       } finally {
         setLoading(false);
       }

@@ -1,7 +1,8 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { prisma, withLegacyId } from '@/lib/prisma';
+import { NextResponse } from 'next/server';
+import { errorMessage } from '@/server/http';
+import { prisma, withLegacyId } from '@/server/prisma';
 
-export async function GET(request: NextRequest) {
+export async function GET() {
   try {
     const vacancies = await prisma.vacancy.findMany({ orderBy: { createdAt: 'desc' } });
 
@@ -12,11 +13,11 @@ export async function GET(request: NextRequest) {
       },
       { status: 200 }
     );
-  } catch (error: any) {
+  } catch (error) {
     return NextResponse.json(
       {
         success: false,
-        error: error.message || 'Failed to fetch vacancies',
+        error: errorMessage(error, 'Failed to fetch vacancies'),
       },
       { status: 500 }
     );

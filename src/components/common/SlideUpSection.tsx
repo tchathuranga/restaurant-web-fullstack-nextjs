@@ -16,7 +16,10 @@ export default function SlideUpSection({ children, className }: SlideUpSectionPr
     <motion.div
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: false, amount: 0.2 }}
+      // Trigger when the section's top edge is 10% above the bottom of the screen. A share of
+      // the section's height (the old `amount: 0.2`) leaves a long blank gap before tall
+      // sections appear on phones, and a section over five screens tall never appears at all.
+      viewport={{ once: false, amount: "some", margin: "0px 0px -10% 0px" }}
       variants={slideUp}
       className={className}
     >

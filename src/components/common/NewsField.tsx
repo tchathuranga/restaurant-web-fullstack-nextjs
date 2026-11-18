@@ -1,9 +1,9 @@
 "use client";
 
 import Image from 'next/image';
-import NewsDialog from '../news-feed/NewsDialog';
+import NewsDialog from '@/components/news-feed/NewsDialog';
 import { useState } from 'react';
-import { PaisleyCorner } from './IndianMotifs';
+import { PaisleyCorner } from '@/components/common/IndianMotifs';
 
 interface NewsFieldProps {
   image: string;

@@ -1,6 +1,6 @@
 import React from 'react';
 import Image from 'next/image';
-import { PaisleyCorner } from '../common/IndianMotifs';
+import { PaisleyCorner } from '@/components/common/IndianMotifs';
 
 export interface CardContainerProps {
     cards: Card[];
