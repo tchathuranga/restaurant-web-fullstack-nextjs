@@ -72,37 +72,41 @@ const Banner = ({ content, singleImage, sliderImages }: BannerProps) => {
               index === currentSlide ? 'opacity-100' : 'opacity-0'
             } ${index !== currentSlide ? 'absolute inset-0' : ''}`}
           >
+            {/* Phones get a tall crop; from tablets up the image keeps at least 16rem so the
+                title and subtitle still fit over wide (3:1 and wider) banner images */}
             <Image
               src={slide}
               alt={`Sri Vihar Restaurant Slide ${index + 1}`}
               width={1920}
               height={1080}
               priority={index === 0}
-              className="  object-cover sm:object-contain max-h-[95vh] sm:max-h-[80vh] min-h-[60vh] sm:min-h-auto"
+              sizes="100vw"
+              className="w-full object-cover min-h-[60vh] max-h-[95vh] sm:min-h-[min(16rem,80vh)] sm:max-h-[80vh]"
             />
           </div>
         ))}
       </div>
 
-      {/* Navigation Arrows - Only show for sliders */}
+      {/* Navigation Arrows - Only show for sliders. On phones the text spans the full width,
+          so the arrows sit at the bottom beside the dots instead of on top of the title */}
       {isSlider && (
         <>
           <button
             onClick={prevSlide}
-            className="absolute left-4 top-1/2 z-20 -translate-y-1/2 rounded-full bg-maroon/70 p-2.5 text-ivory transition-all hover:bg-saffron"
+            className="absolute bottom-3 left-3 z-20 rounded-full bg-maroon/70 p-2 text-ivory transition-all hover:bg-saffron sm:bottom-auto sm:left-4 sm:top-1/2 sm:-translate-y-1/2 sm:p-2.5"
             aria-label="Previous slide"
           >
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="h-5 w-5 sm:h-6 sm:w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
             </svg>
           </button>
 
           <button
             onClick={nextSlide}
-            className="absolute right-4 top-1/2 z-20 -translate-y-1/2 rounded-full bg-maroon/70 p-2.5 text-ivory transition-all hover:bg-saffron"
+            className="absolute bottom-3 right-3 z-20 rounded-full bg-maroon/70 p-2 text-ivory transition-all hover:bg-saffron sm:bottom-auto sm:right-4 sm:top-1/2 sm:-translate-y-1/2 sm:p-2.5"
             aria-label="Next slide"
           >
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="h-5 w-5 sm:h-6 sm:w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
             </svg>
           </button>
@@ -127,7 +131,11 @@ const Banner = ({ content, singleImage, sliderImages }: BannerProps) => {
 
       {/* Content Overlay - Only show if content is provided */}
       {content && (
-        <div className="banner-vignette absolute inset-0 z-10 flex items-center justify-center px-4">
+        <div
+          className={`banner-vignette absolute inset-0 z-10 flex items-center justify-center px-4 ${
+            isSlider ? "pb-14 sm:px-20 sm:pb-0" : ""
+          }`}
+        >
           <div className="w-full max-w-4xl text-center text-ivory">
             {content.title && (
               <h1

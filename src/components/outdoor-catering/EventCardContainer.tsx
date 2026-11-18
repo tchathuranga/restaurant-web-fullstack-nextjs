@@ -13,11 +13,13 @@ interface Event{
 
 export default function EventCardContainer({ events } : EventCardProps) {
     return (
-        <div className="mx-auto grid max-w-5xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-5">
+        // Five cards in one row only fit from xl up; below that they wrap into rows of
+        // three or two, and a short last row stays centred
+        <div className="mx-auto flex max-w-5xl flex-wrap justify-center gap-6">
             {events.map((event, id) => (
-                <div 
+                <div
                     key={id}
-                    className="sv-card relative overflow-hidden p-6 text-center transition-transform duration-300 hover:-translate-y-1"
+                    className="sv-card relative w-full overflow-hidden p-6 text-center transition-transform duration-300 hover:-translate-y-1 sm:w-[calc((100%-1.5rem)/2)] md:w-[calc((100%-3rem)/3)] xl:w-[calc((100%-6rem)/5)] xl:px-4"
                 >
                     <PaisleyCorner className="absolute right-2 top-2 h-7 w-7 rotate-90 text-gold/40" />
                     <Image

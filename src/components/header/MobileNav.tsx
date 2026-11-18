@@ -19,26 +19,31 @@ export default function MobileNav({ menu }: { menu: HeaderMenu }) {
     <>
       <div className="lg:hidden flex items-center justify-between">
         <div className="relative">
-          <button onClick={menu.toggleOpeningHours} className="sv-btn-outline px-3 text-xs">
-            <ClockIcon className="w-3 h-3" />
+          <button onClick={menu.toggleOpeningHours} className="sv-btn-outline whitespace-nowrap px-3 text-xs sm:text-sm">
+            <ClockIcon className="w-3 h-3 shrink-0 sm:w-4 sm:h-4" />
             <span>Branches</span>
           </button>
 
           {menu.showOpeningHours && (
-            <div className="absolute top-full left-0 z-50 mt-2 w-64 overflow-hidden rounded-2xl border border-gold/40 bg-ivory shadow-lg">
+            <div className="absolute top-full left-0 z-50 mt-2 w-72 max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-gold/40 bg-ivory shadow-lg">
               <BranchHoursList branches={menu.branches} />
             </div>
           )}
         </div>
 
-        <div className="relative ml-2 flex-1">
-          <button type="button" onClick={menu.toggleOrderOnline} className="sv-btn w-full px-3 text-xs sm:text-sm">
-            <ShoppingBag size={16} className="text-white" />
+        {/* Fills the gap on phones; on tablets it keeps its natural width next to the menu button */}
+        <div className="relative ml-2 flex-1 sm:ml-auto sm:flex-none">
+          <button
+            type="button"
+            onClick={menu.toggleOrderOnline}
+            className="sv-btn w-full whitespace-nowrap px-3 text-xs sm:px-5 sm:text-sm"
+          >
+            <ShoppingBag size={16} className="shrink-0 text-white" />
             <span>Order Online</span>
           </button>
 
           {menu.showOrderOnline && (
-            <div className="fixed left-1/2 top-20 z-50 w-[min(92vw,26rem)] -translate-x-1/2 rounded-2xl border border-gold/40 bg-ivory shadow-lg">
+            <div className="fixed left-1/2 top-20 z-50 max-h-[calc(100dvh-6rem)] w-[min(92vw,26rem)] -translate-x-1/2 overflow-y-auto rounded-2xl border border-gold/40 bg-ivory shadow-lg">
               <div className="p-4">
                 <h3 className="sv-heading mb-3 text-lg">Order Online</h3>
                 <OrderBranchList
@@ -57,7 +62,11 @@ export default function MobileNav({ menu }: { menu: HeaderMenu }) {
           )}
         </div>
 
-        <button onClick={menu.toggleMobileMenu} className="p-2 text-ink hover:text-saffron transition-colors">
+        <button
+          onClick={menu.toggleMobileMenu}
+          aria-label={menu.showMobileMenu ? "Close menu" : "Open menu"}
+          className="ml-1 p-2 text-ink hover:text-saffron transition-colors"
+        >
           {menu.showMobileMenu ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>

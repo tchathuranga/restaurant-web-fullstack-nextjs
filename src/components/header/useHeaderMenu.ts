@@ -71,6 +71,13 @@ export function useHeaderMenu() {
     [pathname, router],
   );
 
+  // The three dropdowns overlap on narrower laptops, so opening one closes the others
+  const showOnly = (menu: "hours" | "food" | "order") => {
+    setShowOpeningHours(menu === "hours");
+    setShowFoodMenu(menu === "food");
+    setShowOrderOnline(menu === "order");
+  };
+
   return {
     branches,
     foodMenuItems,
@@ -80,14 +87,17 @@ export function useHeaderMenu() {
     setActiveLink,
 
     showOpeningHours,
-    toggleOpeningHours: () => setShowOpeningHours((open) => !open),
+    openOpeningHours: () => showOnly("hours"),
+    toggleOpeningHours: () => (showOpeningHours ? setShowOpeningHours(false) : showOnly("hours")),
 
     showFoodMenu,
-    toggleFoodMenu: () => setShowFoodMenu((open) => !open),
+    openFoodMenu: () => showOnly("food"),
+    toggleFoodMenu: () => (showFoodMenu ? setShowFoodMenu(false) : showOnly("food")),
     handleFoodMenuItemClick,
 
     showOrderOnline,
-    toggleOrderOnline: () => setShowOrderOnline((open) => !open),
+    openOrderOnline: () => showOnly("order"),
+    toggleOrderOnline: () => (showOrderOnline ? setShowOrderOnline(false) : showOnly("order")),
     closeOrderOnline: () => {
       setShowOrderOnline(false);
       setShowMobileMenu(false);

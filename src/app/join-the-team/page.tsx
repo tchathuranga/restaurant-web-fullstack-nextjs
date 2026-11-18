@@ -55,7 +55,7 @@ export default function JoinTheTeam() {
       />
 
       {loading && (
-        <div className="p-8 min-w-125">
+        <div className="p-8 text-center">
           <p>Loading vacancy details...</p>
         </div>
       )}

@@ -19,7 +19,7 @@ export default function Branches() {
     const { branches } = useBranches();
     const scrollContainerRef = useRef<HTMLDivElement>(null);
     const [canScrollLeft, setCanScrollLeft] = useState(false);
-    const [canScrollRight, setCanScrollRight] = useState(true);
+    const [canScrollRight, setCanScrollRight] = useState(false);
 
     const checkScrollability = () => {
         if (scrollContainerRef.current) {
@@ -43,6 +43,11 @@ export default function Branches() {
             window.removeEventListener('resize', checkScrollability);
         };
     }, []);
+
+    // The branches load after the first render, so check again once the cards are in
+    useEffect(() => {
+        checkScrollability();
+    }, [branches]);
 
     const scroll = (direction: 'left' | 'right') => {
         if (scrollContainerRef.current) {
@@ -71,13 +76,14 @@ export default function Branches() {
                 </h2>
             </div>
 
-            {/* Scrollable Cards Container with Navigation */}
-            <div className="relative">
+            {/* Scrollable Cards Container with Navigation. From sm up the arrows sit in their
+                own gutters either side of the track so they never cover a card's text */}
+            <div className="relative sm:px-12">
                 {/* Left Arrow */}
                 {canScrollLeft && (
                     <button
                         onClick={() => scroll('left')}
-                        className="absolute left-0 top-1/2 z-10 -translate-y-1/2 rounded-full border border-gold/40 bg-ivory p-2 shadow-lg hover:bg-cream"
+                        className="absolute left-0 top-1/2 z-10 hidden -translate-y-1/2 rounded-full sm:block border border-gold/40 bg-ivory p-2 shadow-lg hover:bg-cream"
                         aria-label="Scroll left"
                     >
                         <ChevronLeft className="w-6 h-6 text-gray-700" />
@@ -88,7 +94,7 @@ export default function Branches() {
                 <div
                     ref={scrollContainerRef}
                     onScroll={checkScrollability}
-                    className="flex gap-6 overflow-x-auto pb-4 px-2 hide-scrollbar"
+                    className="flex snap-x snap-mandatory scroll-px-2 gap-4 overflow-x-auto pb-4 px-2 hide-scrollbar sm:snap-none sm:gap-6"
                     style={{
                         scrollbarWidth: 'none',
                         msOverflowStyle: 'none',
@@ -97,7 +103,7 @@ export default function Branches() {
                     {branches.map((branch) => (
                         <div
                             key={branch._id}
-                            className="sv-card w-85 flex-shrink-0 p-6"
+                            className="sv-card w-[85%] max-w-85 flex-shrink-0 snap-start p-5 sm:p-6"
                         >
                             {/* Location */}
                             <div className="flex items-start mb-3">
@@ -130,7 +136,7 @@ export default function Branches() {
                 {canScrollRight && (
                     <button
                         onClick={() => scroll('right')}
-                        className="absolute right-0 top-1/2 z-10 -translate-y-1/2 rounded-full border border-gold/40 bg-ivory p-2 shadow-lg hover:bg-cream"
+                        className="absolute right-0 top-1/2 z-10 hidden -translate-y-1/2 rounded-full sm:block border border-gold/40 bg-ivory p-2 shadow-lg hover:bg-cream"
                         aria-label="Scroll right"
                     >
                         <ChevronRight className="w-6 h-6 text-gray-700" />
