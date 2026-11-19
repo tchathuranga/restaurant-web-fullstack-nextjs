@@ -2,14 +2,14 @@
 
 import { useMemo, useRef, useCallback, useState, useEffect, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
+import { motion, useReducedMotion } from "framer-motion";
 import ManagedBanner from "@/components/common/ManagedBanner";
 import { Lora, Noto_Sans } from "next/font/google";
 import FilterBar from "@/components/food-menu/FilterBar";
-import Dishes from "@/components/food-menu/Dishes";
+import MenuShowcase, { MenuShowcaseSkeleton } from "@/components/food-menu/MenuShowcase";
 import { useMenuCategories } from "@/hooks/useMenuCategories";
 import { ItemProps } from "@/types/item";
 import { fetchAllItems } from "@/services/itemService";
-import { getSubcategory } from "@/constants/itemSubcategories";
 
 const lora = Lora({
   weight: ["400", "500", "600", "700"],
@@ -21,15 +21,16 @@ const notoSans = Noto_Sans({
   subsets: ["latin"],
 });
 
+// Height of the sticky category bar; the showcase is brought up to just below it
+const BAR_HEIGHT = 76;
+
 function FoodMenuContent() {
-  const sectionRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const subcategoryRefs = useRef<Record<string, HTMLDivElement | null>>({});
-  const topRef = useRef<HTMLDivElement | null>(null);
+  const showcaseRef = useRef<HTMLDivElement | null>(null);
   const sections = useMenuCategories();
   const menuItems = useMemo(() => [{ name: "All" }, ...sections], [sections]);
   const searchParams = useSearchParams();
+  const reduceMotion = useReducedMotion();
   const [selectedFilterIndex, setSelectedFilterIndex] = useState(0);
-  const [selectedSubcategory, setSelectedSubcategory] = useState<string | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string>("");
   const [ItemData, setItemData] = useState<ItemProps[]>([]);
@@ -55,119 +56,85 @@ function FoodMenuContent() {
     fetchItems();
   }, []);
 
-  const selectedCategory = menuItems[selectedFilterIndex]?.name || "All";
-
-  const categorySubcategories = useMemo(() => {
-    if (selectedCategory === "All") return [];
-
-    const names = Array.from(
-      new Set(
-        ItemData.filter((item) => item.category === selectedCategory).map(
-          (item) => item.subcategory || getSubcategory(item.title, item.category)
-        )
-      )
-    );
-
-    const preferred = sections.find((section) => section.name === selectedCategory)?.subcategories || [];
-    return [
-      ...preferred.filter((name) => names.includes(name)),
-      ...names.filter((name) => !preferred.includes(name)).sort(),
-    ];
-  }, [ItemData, selectedCategory, sections]);
-
-  const handleFilterSelect = useCallback(
-    (dishName: string, menuIndexParam?: number) => {
-      const menuIndex =
-        typeof menuIndexParam === "number"
-          ? menuIndexParam
-          : menuItems.findIndex((item) => item.name === dishName);
-
-      setSelectedFilterIndex(menuIndex >= 0 ? menuIndex : 0);
-      setSelectedSubcategory(null);
-
-      if (dishName === "All") {
-        topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-        return;
-      }
-
-      const targetIndex = sections.findIndex((section) => section.name === dishName);
-      if (targetIndex !== -1) {
-        sectionRefs.current[targetIndex]?.scrollIntoView({
-          behavior: "smooth",
-          block: "start",
-        });
-      }
-    },
-    [sections]
+  const indexOf = useCallback(
+    (name: string) => Math.max(0, menuItems.findIndex((item) => item.name === name)),
+    [menuItems]
   );
 
-  const handleSubcategorySelect = useCallback(
-    (subcategory: string | null) => {
-      setSelectedSubcategory((current) =>
-        subcategory && current === subcategory ? null : subcategory
-      );
-
-      if (!subcategory) {
-        const targetIndex = sections.findIndex((section) => section.name === selectedCategory);
-        if (targetIndex !== -1) {
-          sectionRefs.current[targetIndex]?.scrollIntoView({
-            behavior: "smooth",
-            block: "start",
-          });
-        }
-        return;
+  // Switching tabs while scrolled down the grid brings the new tab's start into view
+  const showTab = useCallback(
+    (index: number) => {
+      setSelectedFilterIndex(index);
+      const showcase = showcaseRef.current;
+      if (showcase && showcase.getBoundingClientRect().top < BAR_HEIGHT) {
+        showcase.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
       }
-
-      window.setTimeout(() => {
-        const key = `${selectedCategory}::${subcategory}`;
-        subcategoryRefs.current[key]?.scrollIntoView({
-          behavior: "smooth",
-          block: "start",
-        });
-      }, 50);
     },
-    [sections, selectedCategory]
+    [reduceMotion]
   );
 
-  const handleSubcategoryToggle = useCallback(
-    (categoryName: string, subcategory: string) => {
-      const categoryIndex = menuItems.findIndex((item) => item.name === categoryName);
-      if (categoryIndex >= 0) {
-        setSelectedFilterIndex(categoryIndex);
-      }
-
-      setSelectedSubcategory((current) => (current === subcategory ? null : subcategory));
-    },
-    []
-  );
-
+  // The header's food menu, used while already on this page
   useEffect(() => {
     const handler = ((event: Event) => {
-      const customEvent = event as CustomEvent<string>;
-      if (!customEvent.detail) return;
-      const menuIndex = menuItems.findIndex((item) => item.name === customEvent.detail);
-      handleFilterSelect(customEvent.detail, menuIndex);
+      const name = (event as CustomEvent<string>).detail;
+      if (!name) return;
+      setSelectedFilterIndex(indexOf(name));
+      showcaseRef.current?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
     }) as EventListener;
 
     window.addEventListener("food-menu-select", handler);
-    return () => {
-      window.removeEventListener("food-menu-select", handler);
-    };
-  }, [handleFilterSelect]);
+    return () => window.removeEventListener("food-menu-select", handler);
+  }, [indexOf, reduceMotion]);
 
+  // Arriving from a link to a category (e.g. the header menu on another page): open its tab and
+  // bring it into view. The banner above is often still loading and changes height after the
+  // jump, so the showcase is held in place until the reader scrolls themselves or 3 seconds pass.
+  const linkedCategory = useRef<string | null>(null);
+  const stopHolding = useRef<(() => void) | null>(null);
   useEffect(() => {
-    if (!searchParams) return;
+    if (loading || !searchParams) return;
 
     const category = searchParams.get("category");
-    if (category) {
-      const decodedCategory = decodeURIComponent(category);
-      const menuIndex = menuItems.findIndex((item) => item.name === decodedCategory);
-      handleFilterSelect(decodedCategory, menuIndex);
-    }
-  }, [handleFilterSelect, searchParams]);
+    if (!category || linkedCategory.current === category) return;
+    linkedCategory.current = category;
+
+    const name = decodeURIComponent(category);
+    setSelectedFilterIndex(indexOf(name));
+    const showcase = showcaseRef.current;
+    if (name === "All" || !showcase) return;
+
+    const align = () => showcase.scrollIntoView({ behavior: "instant", block: "start" });
+    const observer = new ResizeObserver(align);
+    observer.observe(document.body);
+    const stopEvents = ["wheel", "touchstart", "keydown", "mousedown"] as const;
+    const stop = () => {
+      observer.disconnect();
+      window.clearTimeout(timer);
+      stopEvents.forEach((eventName) => window.removeEventListener(eventName, stop));
+    };
+    stopEvents.forEach((eventName) => window.addEventListener(eventName, stop, { passive: true }));
+    const timer = window.setTimeout(stop, 3000);
+    // Not the effect's cleanup: the category list refreshing from the dashboard re-runs this
+    // effect, and that must not end the hold early. It only stops early if the page closes.
+    stopHolding.current = stop;
+  }, [searchParams, loading, indexOf]);
+  useEffect(() => () => stopHolding.current?.(), []);
+
+  const selectedCategory = menuItems[selectedFilterIndex]?.name || "All";
+  // The All tab lists dishes in the menu's category order; dishes from a category that isn't
+  // on the menu (yet) go last
+  const categoryRank = (name: string) => {
+    const rank = sections.findIndex((section) => section.name === name);
+    return rank === -1 ? sections.length : rank;
+  };
+  const tabItems =
+    selectedCategory === "All"
+      ? [...ItemData].sort((a, b) => categoryRank(a.category) - categoryRank(b.category))
+      : ItemData.filter((item) => item.category === selectedCategory);
+  const subcategoryOrder = sections.find((section) => section.name === selectedCategory)?.subcategories;
 
   return (
-    <div ref={topRef}>
+    <div>
       <ManagedBanner page="food-menu"
         singleImage="/images/foodMenuBanner.png"
         content={{
@@ -180,50 +147,32 @@ function FoodMenuContent() {
       />
 
       <div className="sticky top-0 z-100">
-        <FilterBar
-          items={menuItems}
-          activeIndex={selectedFilterIndex}
-          onSelect={handleFilterSelect}
-          subcategories={categorySubcategories}
-          activeSubcategory={selectedSubcategory}
-          onSubcategorySelect={handleSubcategorySelect}
-        />
+        <FilterBar items={menuItems} activeIndex={selectedFilterIndex} onSelect={(_, index) => showTab(index)} />
       </div>
-      <div className="px-4 md:px-10 pb-10">
+
+      <div ref={showcaseRef} className="scroll-mt-[76px]">
         {error && (
-          <div className="sv-card my-6 px-4 py-8 text-center">
-            <p className="text-lg text-maroon">{error}</p>
+          <div className="mx-auto max-w-3xl px-4">
+            <div className="sv-card my-8 px-4 py-8 text-center">
+              <p className="text-lg text-maroon">{error}</p>
+            </div>
           </div>
         )}
-        {loading && (
-          <div className="sv-card my-6 px-4 py-8 text-center">
-            <p className="text-lg text-ink-muted">Loading items...</p>
-          </div>
+
+        {loading ? (
+          <MenuShowcaseSkeleton />
+        ) : (
+          !error && (
+            <motion.div
+              key={selectedCategory}
+              initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35, ease: "easeOut" }}
+            >
+              <MenuShowcase category={selectedCategory} items={tabItems} subcategoryOrder={subcategoryOrder} />
+            </motion.div>
+          )
         )}
-        {sections.map((section, index) => (
-          <div
-            key={section.name}
-            ref={(el) => {
-              sectionRefs.current[index] = el;
-            }}
-            className="scroll-mt-36"
-          >
-            <Dishes
-              title={section.name}
-              subcategoryOrder={section.subcategories}
-              itemsData={ItemData}
-              expandedSubcategory={
-                selectedCategory === "All" || selectedCategory === section.name
-                  ? selectedSubcategory
-                  : null
-              }
-              onSubcategoryToggle={(subcategory) =>
-                handleSubcategoryToggle(section.name, subcategory)
-              }
-              subcategoryRefs={subcategoryRefs}
-            />
-          </div>
-        ))}
       </div>
     </div>
   );
