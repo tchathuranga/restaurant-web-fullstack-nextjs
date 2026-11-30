@@ -11,6 +11,15 @@ export type OrderOption = "Uber" | "PickMe";
 
 export const ORDER_OPTIONS: OrderOption[] = ["Uber", "PickMe"];
 
+// Only these branches take Uber Eats and PickMe orders, so only they appear in the "Order Online" list.
+// Matched against the branch name, so "Sri Vihar – Nugegoda" counts as Nugegoda.
+export const ONLINE_ORDER_BRANCHES = ["Thummulla", "Nugegoda", "Dehiwala"];
+
+function takesOnlineOrders(name: string): boolean {
+  const lowerName = name.toLowerCase();
+  return ONLINE_ORDER_BRANCHES.some((branch) => lowerName.includes(branch.toLowerCase()));
+}
+
 export interface HeaderBranch {
   id: string;
   name: string;
@@ -80,6 +89,7 @@ export function useHeaderMenu() {
 
   return {
     branches,
+    orderBranches: branches.filter((branch) => takesOnlineOrders(branch.name)),
     foodMenuItems,
     navLinks: NAVIGATION_LINKS.filter((link) => link.name !== "News Feed" || hasNews),
 

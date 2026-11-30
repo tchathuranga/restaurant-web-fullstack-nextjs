@@ -3,12 +3,15 @@
 import Image from "next/image";
 import FooterDesktop from "@/components/footer/FooterDesktop";
 import FooterMobile from "@/components/footer/FooterMobile";
-import { notoSans } from "@/components/footer/shared";
+import { FooterBranch, notoSans } from "@/components/footer/shared";
 import { useBranches } from "@/hooks/useBranches";
-import { shortBranchName } from "@/constants/branches";
+import { branchMapUrl, shortBranchName } from "@/constants/branches";
 
 export default function Footer() {
-  const branches = useBranches().branches.map((branch) => shortBranchName(branch.name));
+  const branches: FooterBranch[] = useBranches().branches.map((branch) => ({
+    name: shortBranchName(branch.name),
+    mapUrl: branchMapUrl(branch),
+  }));
 
   return (
     <footer className="relative overflow-hidden bg-gradient-to-b from-maroon to-maroon-deep pt-12 pb-6 text-ivory">
@@ -32,9 +35,24 @@ export default function Footer() {
         <FooterMobile branches={branches} />
         <FooterDesktop branches={branches} />
 
-        <div className="pt-6 text-center border-t border-white/20">
-          <p className={`text-xs text-white/70 ${notoSans.className}`}>
+        <div
+          className={`flex flex-col items-center gap-2 pt-4 text-center border-t border-white/20 ${notoSans.className}`}
+        >
+          <p className="text-xs text-white/70">
             &copy; {new Date().getFullYear()} Sri Vihar. All rights reserved.
+          </p>
+
+          <p className="text-[8px] tracking-wide text-white/60">
+            Website designed &amp; developed by{" "}
+            <a
+              href="https://www.dilsdigital.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group relative inline-block font-semibold text-gold transition-colors duration-300 hover:text-saffron"
+            >
+              Dils Digital
+              <span className="absolute -bottom-0.5 left-0 h-px w-0 bg-saffron transition-all duration-300 group-hover:w-full" />
+            </a>
           </p>
         </div>
       </div>

@@ -47,7 +47,7 @@ export default function MobileNav({ menu }: { menu: HeaderMenu }) {
               <div className="p-4">
                 <h3 className="sv-heading mb-3 text-lg">Order Online</h3>
                 <OrderBranchList
-                  branches={menu.branches}
+                  branches={menu.orderBranches}
                   selectedId={menu.selectedOrderBranch}
                   onToggle={menu.toggleOrderBranch}
                 />

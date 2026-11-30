@@ -1,13 +1,17 @@
 import Image from "next/image";
-import { Mail, Phone } from "lucide-react";
-import { CONTACT_EMAIL, CONTACT_PHONE, FOOTER_TAGLINE } from "@/constants/footerContent";
-import { BranchListItem, FacebookLink, UberEatsLink, notoSans } from "@/components/footer/shared";
+import { Facebook, Mail, Phone } from "lucide-react";
+import { CONTACT_EMAIL, CONTACT_FACEBOOK, CONTACT_PHONE, FOOTER_TAGLINE } from "@/constants/footerContent";
+import { BranchListItem, FacebookLink, FooterBranch, PickMeLink, UberEatsLink, notoSans } from "@/components/footer/shared";
 
-function ContactRow({ icon, href, label }: { icon: React.ReactNode; href: string; label: string }) {
+function ContactRow({ icon, href, label, external = false }: { icon: React.ReactNode; href: string; label: string; external?: boolean }) {
   return (
     <div className="flex items-center gap-2.5 text-xs justify-start w-full">
       <div className="w-5 h-5 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0">{icon}</div>
-      <a href={href} className={`text-white/80 ${notoSans.className}`}>
+      <a
+        href={href}
+        {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+        className={`text-white/80 ${notoSans.className}`}
+      >
         {label}
       </a>
     </div>
@@ -15,7 +19,7 @@ function ContactRow({ icon, href, label }: { icon: React.ReactNode; href: string
 }
 
 // Stacked footer shown below the md breakpoint
-export default function FooterMobile({ branches }: { branches: string[] }) {
+export default function FooterMobile({ branches }: { branches: FooterBranch[] }) {
   return (
     <>
       <div className="flex flex-col md:hidden mb-8 border-b border-white/20 pb-6 items-center">
@@ -38,6 +42,12 @@ export default function FooterMobile({ branches }: { branches: string[] }) {
             href={CONTACT_EMAIL.href}
             label={CONTACT_EMAIL.label}
           />
+          <ContactRow
+            icon={<Facebook className="w-3 h-3 text-white/90" strokeWidth={2} />}
+            href={CONTACT_FACEBOOK.href}
+            label={CONTACT_FACEBOOK.label}
+            external
+          />
         </div>
 
         <div className="flex gap-5 justify-center">
@@ -53,7 +63,7 @@ export default function FooterMobile({ branches }: { branches: string[] }) {
             <div key={index}>
               <ul className="space-y-2 text-xs">
                 {column.map((branch) => (
-                  <BranchListItem key={branch} name={branch} />
+                  <BranchListItem key={branch.name} branch={branch} />
                 ))}
               </ul>
             </div>
@@ -63,8 +73,9 @@ export default function FooterMobile({ branches }: { branches: string[] }) {
 
       <div className="flex flex-col md:hidden pb-2 items-center">
         <h4 className={`font-semibold mb-3 text-sm ${notoSans.className}`}>Order Now</h4>
-        <div className="flex gap-5 items-center justify-center">
+        <div className="grid w-full max-w-sm grid-cols-2 gap-3">
           <UberEatsLink />
+          <PickMeLink />
         </div>
       </div>
     </>
