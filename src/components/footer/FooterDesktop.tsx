@@ -1,18 +1,19 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Mail, Phone } from "lucide-react";
+import { Facebook, Mail, Phone } from "lucide-react";
 import {
   CONTACT_EMAIL,
+  CONTACT_FACEBOOK,
   CONTACT_PHONE,
   FOOTER_QUICK_LINKS,
   FOOTER_TAGLINE,
 } from "@/constants/footerContent";
-import { BranchListItem, FacebookLink, UberEatsLink, notoSans } from "@/components/footer/shared";
+import { BranchListItem, FacebookLink, FooterBranch, PickMeLink, UberEatsLink, notoSans } from "@/components/footer/shared";
 
 const headingClass = `font-semibold mb-3 text-sm sm:text-base ${notoSans.className}`;
 
 // Four-column footer shown from the md breakpoint up
-export default function FooterDesktop({ branches }: { branches: string[] }) {
+export default function FooterDesktop({ branches }: { branches: FooterBranch[] }) {
   return (
     <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-2 md:gap-0 mb-6">
       <div className="hidden md:flex flex-col space-y-4 md:pr-6 lg:pr-8">
@@ -33,6 +34,17 @@ export default function FooterDesktop({ branches }: { branches: string[] }) {
               {CONTACT_EMAIL.label}
             </a>
           </div>
+          <div className="flex items-center gap-3">
+            <Facebook className="w-4 h-4 text-white/80 flex-shrink-0" strokeWidth={1.5} fill="currentColor" />
+            <a
+              href={CONTACT_FACEBOOK.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`text-white/80 transition-colors hover:text-gold-soft ${notoSans.className}`}
+            >
+              {CONTACT_FACEBOOK.label}
+            </a>
+          </div>
         </div>
 
         <div className="flex gap-3 mt-2">
@@ -44,7 +56,7 @@ export default function FooterDesktop({ branches }: { branches: string[] }) {
         <h4 className={headingClass}>Branches</h4>
         <ul className="space-y-2 text-xs sm:text-sm">
           {branches.map((branch) => (
-            <BranchListItem key={branch} name={branch} />
+            <BranchListItem key={branch.name} branch={branch} />
           ))}
         </ul>
       </div>
@@ -64,8 +76,9 @@ export default function FooterDesktop({ branches }: { branches: string[] }) {
 
       <div className="hidden md:flex flex-col col-span-2 md:col-span-1 border-t md:border-t-0 border-white/20 pt-4 md:pt-0 md:pl-0">
         <h4 className={headingClass}>Order Now</h4>
-        <div className="flex gap-2 items-center">
+        <div className="flex flex-col gap-2.5 max-w-[200px]">
           <UberEatsLink />
+          <PickMeLink />
         </div>
       </div>
     </div>

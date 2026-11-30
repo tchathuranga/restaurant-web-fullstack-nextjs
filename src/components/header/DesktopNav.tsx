@@ -118,7 +118,7 @@ export default function DesktopNav({ menu }: { menu: HeaderMenu }) {
               <div>
                 <h3 className="sv-heading mb-3 text-lg">Order online from a branch</h3>
                 <OrderBranchList
-                  branches={menu.branches}
+                  branches={menu.orderBranches}
                   selectedId={menu.selectedOrderBranch}
                   onToggle={menu.toggleOrderBranch}
                 />
