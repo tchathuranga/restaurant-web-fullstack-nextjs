@@ -8,12 +8,18 @@ import {
   FOOTER_QUICK_LINKS,
   FOOTER_TAGLINE,
 } from "@/constants/footerContent";
-import { BranchListItem, FacebookLink, FooterBranch, PickMeLink, UberEatsLink, notoSans } from "@/components/footer/shared";
+import { BranchListItem, FacebookLink, FooterBranch, notoSans } from "@/components/footer/shared";
+import FooterOrderPicker, { FooterOrderBranch } from "@/components/footer/FooterOrderPicker";
 
 const headingClass = `font-semibold mb-3 text-sm sm:text-base ${notoSans.className}`;
 
+interface FooterDesktopProps {
+  branches: FooterBranch[];
+  orderBranches: FooterOrderBranch[];
+}
+
 // Four-column footer shown from the md breakpoint up
-export default function FooterDesktop({ branches }: { branches: FooterBranch[] }) {
+export default function FooterDesktop({ branches, orderBranches }: FooterDesktopProps) {
   return (
     <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-2 md:gap-0 mb-6">
       <div className="hidden md:flex flex-col space-y-4 md:pr-6 lg:pr-8">
@@ -76,10 +82,11 @@ export default function FooterDesktop({ branches }: { branches: FooterBranch[] }
 
       <div className="hidden md:flex flex-col col-span-2 md:col-span-1 border-t md:border-t-0 border-white/20 pt-4 md:pt-0 md:pl-0">
         <h4 className={headingClass}>Order Now</h4>
-        <div className="flex flex-col gap-2.5 max-w-[200px]">
-          <UberEatsLink />
-          <PickMeLink />
-        </div>
+        <FooterOrderPicker
+          branches={orderBranches}
+          className="max-w-[200px]"
+          buttonsClassName="flex flex-col gap-2.5"
+        />
       </div>
     </div>
   );

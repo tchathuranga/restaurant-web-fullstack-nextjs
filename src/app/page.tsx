@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import ManagedBanner from "@/components/common/ManagedBanner";
 import NewsField from "@/components/common/NewsField";
+import AboutSection from "@/components/home/AboutSection";
 import PopularDishes from "@/components/home/PopularDishes";
 import OurValues from "@/components/home/OurValues";
 import FreqQuestion from "@/components/home/FreqQuestion";
@@ -76,11 +77,20 @@ export default function Home() {
         content={{
           title: "Authentic Indian Cuisine!",
           subtitle:
-            "Experience the rich flavors of traditional South Indian dishes",
+            "Experience the rich flavors of traditional Indian dishes",
           titleFont: kalam,
           titleFontSize: "font-bold",
         }}
       />
+
+      <SlideUpSection>
+        <AboutSection />
+      </SlideUpSection>
+
+
+      <SlideUpSection>
+        <PopularDishes />
+      </SlideUpSection>
 
       <SlideUpSection>
         {error && (<div></div>)}
@@ -95,9 +105,6 @@ export default function Home() {
         )}
       </SlideUpSection>
 
-      <SlideUpSection>
-        <PopularDishes />
-      </SlideUpSection>
 
       <SlideUpSection>
         <OurValues />

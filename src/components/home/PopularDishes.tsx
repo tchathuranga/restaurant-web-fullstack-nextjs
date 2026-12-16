@@ -41,23 +41,23 @@ const PopularDishes = () => {
   );
 
   return (
-    <div className="relative px-4 pb-20 md:px-10 lg:px-30">
-      {/* Bottom Left Background Image */}
-      <Image
+    <div className="relative px-4 pb-6 md:px-10 md:pb-8 lg:px-30">
+     
+      {/* <Image
         src="/images/mandala-bottom-left-icon.png"
         alt=""
         className="hidden md:block absolute left-0 bottom-0 h-auto pointer-events-none opacity-40"
         width={180}
         height={180}
       />
-      {/* Bottom Right Background Image */}
+      
       <Image
         src="/images/mandala-bottom-right-icon.png"
         alt=""
         className="hidden md:block absolute right-0 bottom-0 h-auto pointer-events-none opacity-40"
         width={180}
         height={180}
-      />
+      /> */}
 
       {/* Content */}
       <div className="relative z-10 text-center">

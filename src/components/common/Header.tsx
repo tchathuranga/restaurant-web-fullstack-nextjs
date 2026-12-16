@@ -26,20 +26,10 @@ const Header = () => {
         </div>
       </div>
 
-      <div className="container mx-auto kolam-border px-4 py-3 pb-8">
+      <div className="container mx-auto kolam-border px-4 py-3 pb-5">
         <DesktopNav menu={menu} />
         <MobileNav menu={menu} />
       </div>
-
-      {/* Click-away layer: sits under the open menus and closes them all */}
-      {menu.anyMenuOpen && (
-        <div
-          className="fixed inset-0 z-40"
-          onClick={(event) => {
-            if (event.target === event.currentTarget) menu.closeAllMenus();
-          }}
-        />
-      )}
     </header>
   );
 };

@@ -18,7 +18,7 @@ const onMouseHover = (open: () => void) => (event: PointerEvent) => {
 export default function DesktopNav({ menu }: { menu: HeaderMenu }) {
   return (
     <div className="hidden lg:grid grid-cols-[1fr_auto_1fr] items-center gap-4">
-      <div className="relative justify-self-start">
+      <div data-header-menu className="relative justify-self-start">
         <button
           onClick={menu.toggleOpeningHours}
           onPointerEnter={onMouseHover(menu.openOpeningHours)}
@@ -26,7 +26,7 @@ export default function DesktopNav({ menu }: { menu: HeaderMenu }) {
         >
           <ClockIcon className="w-4 h-4 shrink-0" />
           <span className="xl:hidden">Opening hours</span>
-          <span className="hidden xl:inline">Find out our opening hours</span>
+          <span className="hidden xl:inline">Opening hours</span>
         </button>
 
         {menu.showOpeningHours && (
@@ -37,7 +37,7 @@ export default function DesktopNav({ menu }: { menu: HeaderMenu }) {
       </div>
 
       <nav className="flex items-center gap-5 xl:gap-8">
-        <div className="relative">
+        <div data-header-menu className="relative">
           <div className="flex items-center">
             <Link
               href="/food-menu"
@@ -90,7 +90,7 @@ export default function DesktopNav({ menu }: { menu: HeaderMenu }) {
         ))}
       </nav>
 
-      <div className="relative justify-self-end">
+      <div data-header-menu className="relative justify-self-end">
         <button
           type="button"
           onClick={menu.toggleOrderOnline}

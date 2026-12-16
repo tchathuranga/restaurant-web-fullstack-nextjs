@@ -15,7 +15,7 @@ export const ORDER_OPTIONS: OrderOption[] = ["Uber", "PickMe"];
 // Matched against the branch name, so "Sri Vihar – Nugegoda" counts as Nugegoda.
 export const ONLINE_ORDER_BRANCHES = ["Thummulla", "Nugegoda", "Dehiwala"];
 
-function takesOnlineOrders(name: string): boolean {
+export function takesOnlineOrders(name: string): boolean {
   const lowerName = name.toLowerCase();
   return ONLINE_ORDER_BRANCHES.some((branch) => lowerName.includes(branch.toLowerCase()));
 }
@@ -41,7 +41,7 @@ export function useHeaderMenu() {
   const [showMobileMenu, setShowMobileMenu] = useState(false);
   const [hasNews, setHasNews] = useState(false);
   const { branches: storedBranches } = useBranches();
-  const foodMenuItems = [{ name: "All" }, ...useMenuCategories()];
+  const foodMenuItems = useMenuCategories();
 
   const branches: HeaderBranch[] = storedBranches.map((branch) => ({
     id: branch._id as string,
@@ -80,6 +80,37 @@ export function useHeaderMenu() {
     [pathname, router],
   );
 
+  const anyMenuOpen = showOpeningHours || showOrderOnline || showFoodMenu || showMobileMenu;
+
+  const closeAllMenus = useCallback(() => {
+    setShowOpeningHours(false);
+    setShowOrderOnline(false);
+    setShowFoodMenu(false);
+    setShowMobileMenu(false);
+  }, []);
+
+  // While a menu is open, a press anywhere outside the menus and their buttons closes it, and so does Escape.
+  // Menus and their buttons carry data-header-menu. A page-wide listener is used instead of a full-screen
+  // overlay because the header's backdrop blur would confine a `fixed` overlay to the header itself.
+  useEffect(() => {
+    if (!anyMenuOpen) return;
+
+    const handlePointerDown = (event: PointerEvent) => {
+      if (event.target instanceof Element && event.target.closest("[data-header-menu]")) return;
+      closeAllMenus();
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") closeAllMenus();
+    };
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [anyMenuOpen, closeAllMenus]);
+
   // The three dropdowns overlap on narrower laptops, so opening one closes the others
   const showOnly = (menu: "hours" | "food" | "order") => {
     setShowOpeningHours(menu === "hours");
@@ -108,8 +139,10 @@ export function useHeaderMenu() {
     showOrderOnline,
     openOrderOnline: () => showOnly("order"),
     toggleOrderOnline: () => (showOrderOnline ? setShowOrderOnline(false) : showOnly("order")),
+    // Called after an Uber/PickMe link is chosen: reset the branch so the next open starts from the branch list
     closeOrderOnline: () => {
       setShowOrderOnline(false);
+      setSelectedOrderBranch(null);
       setShowMobileMenu(false);
     },
     selectedOrderBranch,
@@ -120,13 +153,8 @@ export function useHeaderMenu() {
     toggleMobileMenu: () => setShowMobileMenu((open) => !open),
     closeMobileMenu: () => setShowMobileMenu(false),
 
-    anyMenuOpen: showOpeningHours || showOrderOnline || showFoodMenu || showMobileMenu,
-    closeAllMenus: () => {
-      setShowOpeningHours(false);
-      setShowOrderOnline(false);
-      setShowFoodMenu(false);
-      setShowMobileMenu(false);
-    },
+    anyMenuOpen,
+    closeAllMenus,
   };
 }
 

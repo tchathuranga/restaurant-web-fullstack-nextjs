@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useCallback, useState, useEffect, Suspense } from "react";
+import { useRef, useCallback, useState, useEffect, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
 import ManagedBanner from "@/components/common/ManagedBanner";
@@ -27,7 +27,7 @@ const BAR_HEIGHT = 76;
 function FoodMenuContent() {
   const showcaseRef = useRef<HTMLDivElement | null>(null);
   const sections = useMenuCategories();
-  const menuItems = useMemo(() => [{ name: "All" }, ...sections], [sections]);
+  const menuItems = sections;
   const searchParams = useSearchParams();
   const reduceMotion = useReducedMotion();
   const [selectedFilterIndex, setSelectedFilterIndex] = useState(0);
@@ -101,7 +101,7 @@ function FoodMenuContent() {
     const name = decodeURIComponent(category);
     setSelectedFilterIndex(indexOf(name));
     const showcase = showcaseRef.current;
-    if (name === "All" || !showcase) return;
+    if (!showcase) return;
 
     const align = () => showcase.scrollIntoView({ behavior: "instant", block: "start" });
     const observer = new ResizeObserver(align);
@@ -120,17 +120,9 @@ function FoodMenuContent() {
   }, [searchParams, loading, indexOf]);
   useEffect(() => () => stopHolding.current?.(), []);
 
-  const selectedCategory = menuItems[selectedFilterIndex]?.name || "All";
-  // The All tab lists dishes in the menu's category order; dishes from a category that isn't
-  // on the menu (yet) go last
-  const categoryRank = (name: string) => {
-    const rank = sections.findIndex((section) => section.name === name);
-    return rank === -1 ? sections.length : rank;
-  };
-  const tabItems =
-    selectedCategory === "All"
-      ? [...ItemData].sort((a, b) => categoryRank(a.category) - categoryRank(b.category))
-      : ItemData.filter((item) => item.category === selectedCategory);
+  // Falls back to the first category if the list changed (e.g. refreshed from the dashboard)
+  const selectedCategory = (menuItems[selectedFilterIndex] ?? menuItems[0])?.name ?? "";
+  const tabItems = ItemData.filter((item) => item.category === selectedCategory);
   const subcategoryOrder = sections.find((section) => section.name === selectedCategory)?.subcategories;
 
   return (

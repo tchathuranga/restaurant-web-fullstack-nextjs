@@ -1,7 +1,7 @@
 "use client";
 
 import Image from 'next/image';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { NextFont } from 'next/dist/compiled/@next/font';
 
 interface BannerButton {
@@ -36,16 +36,39 @@ const Banner = ({ content, singleImage, sliderImages }: BannerProps) => {
 
   const isSlider = slides.length > 1;
 
-  // Auto-play functionality (only for sliders)
+  // Auto-play functionality (only for sliders). Restarts whenever the slide changes,
+  // so a swipe or click gets a full 5 seconds before the next automatic change
   useEffect(() => {
     if (!isSlider) return;
-    
-    const interval = setInterval(() => {
+
+    const timeout = setTimeout(() => {
       setCurrentSlide((prev) => (prev + 1) % slides.length);
     }, 5000); // Change slide every 5 seconds
 
-    return () => clearInterval(interval);
-  }, [slides.length, isSlider]);
+    return () => clearTimeout(timeout);
+  }, [slides.length, isSlider, currentSlide]);
+
+  // Touch swipe: a mostly horizontal drag of 50px or more changes the slide
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    const touch = e.touches[0];
+    touchStart.current = { x: touch.clientX, y: touch.clientY };
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    const start = touchStart.current;
+    touchStart.current = null;
+    if (!isSlider || !start) return;
+
+    const touch = e.changedTouches[0];
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+    if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy)) return;
+
+    if (dx < 0) nextSlide();
+    else prevSlide();
+  };
 
   const goToSlide = (index: number) => {
     setCurrentSlide(index);
@@ -59,7 +82,12 @@ const Banner = ({ content, singleImage, sliderImages }: BannerProps) => {
     setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
   };
   return (
-    <div className="relative w-full max-h-[95vh] overflow-hidden sm:max-h-[80vh]">
+    <div
+      className={`relative w-full max-h-[95vh] overflow-hidden sm:max-h-[80vh] ${isSlider ? "touch-pan-y" : ""}`}
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+      onTouchCancel={() => (touchStart.current = null)}
+    >
       {/* <div className="pointer-events-none absolute inset-x-8 top-4 z-20 hidden h-8 opacity-50 sm:block" style={{
         backgroundImage: "radial-gradient(circle, #E8C36A 1.3px, transparent 1.7px)",
         backgroundSize: "12px 10px",
@@ -132,11 +160,13 @@ const Banner = ({ content, singleImage, sliderImages }: BannerProps) => {
       {/* Content Overlay - Only show if content is provided */}
       {content && (
         <div
-          className={`banner-vignette absolute inset-0 z-10 flex items-center justify-center px-4 ${
-            isSlider ? "pb-14 sm:px-20 sm:pb-0" : ""
+          className={`banner-vignette absolute inset-0 z-10 flex items-end justify-center px-4 ${
+            isSlider ? "pb-28 sm:px-20 sm:pb-24 lg:pb-28" : "pb-20 lg:pb-24"
           }`}
         >
-          <div className="w-full max-w-4xl text-center text-ivory">
+          {/* Content sits at the bottom of the image; the bottom padding keeps it clear of
+              the slide dots (and, on phones, the arrows beside them) */}
+          <div className="w-full max-w-4xl text-center text-ivory [&>*:last-child]:mb-0">
             {content.title && (
               <h1
                 className={`mb-4 font-display lg:mb-6 ${content.titleFontSize} ${content.titleFont?.className}`}

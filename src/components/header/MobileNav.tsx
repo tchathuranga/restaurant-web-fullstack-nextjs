@@ -8,9 +8,7 @@ const linkClass = (active: boolean) => (active ? "text-saffron" : "text-ink hove
 
 // Header row for small screens: branches, ordering and a hamburger that opens the link list
 export default function MobileNav({ menu }: { menu: HeaderMenu }) {
-  // Links sit above the click-away overlay, so stop the click from also reaching it
-  const goTo = (name: string) => (event: React.MouseEvent) => {
-    event.stopPropagation();
+  const goTo = (name: string) => () => {
     menu.setActiveLink(name);
     menu.closeMobileMenu();
   };
@@ -18,10 +16,10 @@ export default function MobileNav({ menu }: { menu: HeaderMenu }) {
   return (
     <>
       <div className="lg:hidden flex items-center justify-between">
-        <div className="relative">
+        <div data-header-menu className="relative">
           <button onClick={menu.toggleOpeningHours} className="sv-btn-outline whitespace-nowrap px-3 text-xs sm:text-sm">
             <ClockIcon className="w-3 h-3 shrink-0 sm:w-4 sm:h-4" />
-            <span>Branches</span>
+            <span>Opening Hours</span>
           </button>
 
           {menu.showOpeningHours && (
@@ -32,7 +30,7 @@ export default function MobileNav({ menu }: { menu: HeaderMenu }) {
         </div>
 
         {/* Fills the gap on phones; on tablets it keeps its natural width next to the menu button */}
-        <div className="relative ml-2 flex-1 sm:ml-auto sm:flex-none">
+        <div data-header-menu className="relative ml-2 flex-1 sm:ml-auto sm:flex-none">
           <button
             type="button"
             onClick={menu.toggleOrderOnline}
@@ -63,6 +61,7 @@ export default function MobileNav({ menu }: { menu: HeaderMenu }) {
         </div>
 
         <button
+          data-header-menu
           onClick={menu.toggleMobileMenu}
           aria-label={menu.showMobileMenu ? "Close menu" : "Open menu"}
           className="ml-1 p-2 text-ink hover:text-saffron transition-colors"
@@ -72,7 +71,7 @@ export default function MobileNav({ menu }: { menu: HeaderMenu }) {
       </div>
 
       {menu.showMobileMenu && (
-        <div className="relative z-50 mt-4 rounded-2xl border border-gold/40 bg-ivory shadow-lg lg:hidden">
+        <div data-header-menu className="relative z-50 mt-4 rounded-2xl border border-gold/40 bg-ivory shadow-lg lg:hidden">
           <div className="py-2">
             <Link
               href="/"
@@ -94,10 +93,7 @@ export default function MobileNav({ menu }: { menu: HeaderMenu }) {
                   Food Menu
                 </Link>
                 <button
-                  onClick={(event) => {
-                    event.stopPropagation();
-                    menu.toggleFoodMenu();
-                  }}
+                  onClick={menu.toggleFoodMenu}
                   className="p-1 text-ink hover:text-saffron transition-colors"
                 >
                   <ChevronDownIcon className="w-4 h-4" />
@@ -110,10 +106,7 @@ export default function MobileNav({ menu }: { menu: HeaderMenu }) {
                     <Link
                       key={item.name}
                       href={`/food-menu?category=${encodeURIComponent(item.name)}`}
-                      onClick={(event) => {
-                        event.stopPropagation();
-                        menu.handleFoodMenuItemClick(event, item.name);
-                      }}
+                      onClick={(event) => menu.handleFoodMenuItemClick(event, item.name)}
                       className="block px-8 py-2.5 text-sm text-ink-muted transition-colors hover:bg-cream hover:text-maroon"
                     >
                       {item.name}
