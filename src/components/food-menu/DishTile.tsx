@@ -3,7 +3,7 @@ import { ItemProps } from "@/types/item";
 
 interface DishTileProps {
   item: ItemProps;
-  /** Small line under the name: the subcategory, or the category on the "All" tab */
+  /** Small line under the name: the dish's subcategory */
   label: string;
   selected: boolean;
   onSelect: () => void;

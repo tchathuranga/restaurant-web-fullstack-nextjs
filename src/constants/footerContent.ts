@@ -8,10 +8,6 @@ export const CONTACT_FACEBOOK = { label: "Sri Vihar on Facebook", href: "https:/
 export const SHOW_FACEBOOK = false;
 export const FACEBOOK_URL = CONTACT_FACEBOOK.href;
 
-export const UBER_EATS_URL = "https://www.ubereats.com/lk/store/sri-vihar-havelock/SAO0JNhOQeKKtYKeE4V0IA";
-// PickMe app link to the Sri Vihar outlet (opens the app, or the store page if it is not installed)
-export const PICKME_FOOD_URL = "https://pickme-app-sl.onelink.me/Fore?af_xp=custom&pid=custom&deep_link_value=outletDetailScreen&af_dp=afpickmesl%3A%2F%2F&merchant_id=54224&service_code=FOOD_DELIVERY&route_type=food_and_market&route=outletDetailScreen";
-
 export const FOOTER_QUICK_LINKS = [
   { name: "Home", href: "/" },
   { name: "Food-menu", href: "/food-menu" },

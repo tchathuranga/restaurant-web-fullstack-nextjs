@@ -1,7 +1,8 @@
 import Image from "next/image";
 import { Facebook, Mail, Phone } from "lucide-react";
 import { CONTACT_EMAIL, CONTACT_FACEBOOK, CONTACT_PHONE, FOOTER_TAGLINE } from "@/constants/footerContent";
-import { BranchListItem, FacebookLink, FooterBranch, PickMeLink, UberEatsLink, notoSans } from "@/components/footer/shared";
+import { BranchListItem, FacebookLink, FooterBranch, notoSans } from "@/components/footer/shared";
+import FooterOrderPicker, { FooterOrderBranch } from "@/components/footer/FooterOrderPicker";
 
 function ContactRow({ icon, href, label, external = false }: { icon: React.ReactNode; href: string; label: string; external?: boolean }) {
   return (
@@ -19,7 +20,13 @@ function ContactRow({ icon, href, label, external = false }: { icon: React.React
 }
 
 // Stacked footer shown below the md breakpoint
-export default function FooterMobile({ branches }: { branches: FooterBranch[] }) {
+export default function FooterMobile({
+  branches,
+  orderBranches,
+}: {
+  branches: FooterBranch[];
+  orderBranches: FooterOrderBranch[];
+}) {
   return (
     <>
       <div className="flex flex-col md:hidden mb-8 border-b border-white/20 pb-6 items-center">
@@ -73,10 +80,11 @@ export default function FooterMobile({ branches }: { branches: FooterBranch[] })
 
       <div className="flex flex-col md:hidden pb-2 items-center">
         <h4 className={`font-semibold mb-3 text-sm ${notoSans.className}`}>Order Now</h4>
-        <div className="grid w-full max-w-sm grid-cols-2 gap-3">
-          <UberEatsLink />
-          <PickMeLink />
-        </div>
+        <FooterOrderPicker
+          branches={orderBranches}
+          className="w-full max-w-sm"
+          buttonsClassName="grid grid-cols-2 gap-3"
+        />
       </div>
     </>
   );
