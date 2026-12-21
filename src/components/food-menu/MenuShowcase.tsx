@@ -15,7 +15,7 @@ const caveat = Caveat({
 });
 
 interface MenuShowcaseProps {
-  /** Category name */
+  /** Category name, or "All" for the whole menu */
   category: string;
   /** Dishes to show (already narrowed to the category) */
   items: ItemProps[];
@@ -31,9 +31,18 @@ const dishCount = (count: number) => (count === 1 ? "1 dish" : `${count} dishes`
 // picked, bring it back so the reader sees the dish they chose
 const SPOTLIGHT_MIN_TOP = 80;
 
+// The All tab has no spotlight, so its grid takes the full width
+const LAYOUT = "mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 py-8 sm:px-6 md:py-12 lg:gap-10 lg:px-10";
+const SPOTLIGHT_COLUMNS = "lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]";
+const TILES = "mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4";
+const tileColumns = (isAll: boolean) => (isAll ? "lg:grid-cols-4 xl:grid-cols-5" : "2xl:grid-cols-4");
+
 // One tab of the menu: a large spotlight on the left (on top on phones) and a grid of every
 // dish beside it. Choosing a dish puts it in the spotlight; subcategory pills narrow the grid.
+// Subcategories without dishes stay listed, marked unavailable.
+// The All tab is just the grid.
 export default function MenuShowcase({ category, items, subcategoryOrder = [] }: MenuShowcaseProps) {
+  const isAll = category === "All";
   const reduceMotion = useReducedMotion();
   const spotlightRef = useRef<HTMLDivElement>(null);
   const [activeSubcategory, setActiveSubcategory] = useState<string | null>(null);
@@ -42,29 +51,31 @@ export default function MenuShowcase({ category, items, subcategoryOrder = [] }:
 
   const names = Array.from(new Set(items.map(subcategoryOf)));
   const subcategories = [
-    ...subcategoryOrder.filter((name) => names.includes(name)),
+    ...subcategoryOrder,
     ...names.filter((name) => !subcategoryOrder.includes(name)).sort(),
   ];
-  // Pills only help when the category is actually split up
-  const showPills = subcategories.length > 1;
+  // Pills only help when the category is actually split up; the All tab has none
+  const showPills = !isAll && subcategories.length > 1;
   // There is no "All" pill, so a split category always shows one subcategory: the one picked,
-  // or the first until a pill is chosen
+  // or the first that has dishes until a pill is chosen
   const currentSubcategory = showPills
-    ? activeSubcategory && subcategories.includes(activeSubcategory)
+    ? activeSubcategory && names.includes(activeSubcategory)
       ? activeSubcategory
-      : subcategories[0]
+      : subcategories.find((name) => names.includes(name)) ?? null
     : null;
 
-  // Within a category, dishes follow the dashboard's subcategory order
-  const ordered = [...items].sort(
-    (a, b) => subcategories.indexOf(subcategoryOf(a)) - subcategories.indexOf(subcategoryOf(b))
-  );
+  // Within a category, dishes follow the dashboard's subcategory order (the All tab arrives
+  // already in category order)
+  const ordered = isAll
+    ? items
+    : [...items].sort((a, b) => subcategories.indexOf(subcategoryOf(a)) - subcategories.indexOf(subcategoryOf(b)));
   const visible = currentSubcategory ? ordered.filter((item) => subcategoryOf(item) === currentSubcategory) : ordered;
   const spotlightIndex = Math.max(0, visible.findIndex((item) => keyOf(item) === spotlightKey));
   const spotlight = visible[spotlightIndex];
 
   const labelOf = (item: ItemProps) => {
     const subcategory = subcategoryOf(item);
+    if (isAll) return item.category;
     return subcategory === item.category ? "" : subcategory;
   };
 
@@ -89,9 +100,54 @@ export default function MenuShowcase({ category, items, subcategoryOrder = [] }:
     setDirection(1);
   };
 
+  const pills = showPills && (
+    <div className="relative -mx-4 mt-4 sm:mx-0">
+      <div
+        role="group"
+        aria-label={`Filter ${category} dishes`}
+        className="hide-scrollbar flex gap-2 overflow-x-auto px-4 sm:flex-wrap sm:overflow-visible sm:px-0"
+      >
+        {subcategories.map((subcategory) => {
+          const active = currentSubcategory === subcategory;
+          const count = items.filter((item) => subcategoryOf(item) === subcategory).length;
+          if (count === 0) {
+            return (
+              <button
+                key={subcategory}
+                type="button"
+                disabled
+                className="sv-chip pointer-events-none shrink-0 whitespace-nowrap py-1.5 text-sm opacity-60"
+              >
+                {subcategory}
+                <span className="ml-1.5 text-xs italic">Unavailable</span>
+              </button>
+            );
+          }
+          return (
+            <button
+              key={subcategory}
+              type="button"
+              onClick={() => filterBy(subcategory)}
+              aria-pressed={active}
+              className={`group sv-chip shrink-0 whitespace-nowrap py-1.5 text-sm ${active ? "sv-chip-active" : ""}`}
+            >
+              {subcategory}
+              <span
+                className={`ml-1.5 text-xs group-hover:text-saffron-deep/80 ${active ? "text-ivory/80" : "text-ink-muted"}`}
+              >
+                {count}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+
   if (items.length === 0) {
     return (
       <div className="mx-auto max-w-3xl px-4 py-14">
+        {pills && <div className="mb-8">{pills}</div>}
         <div className="flex flex-col items-center rounded-[2rem] border border-dashed border-gold/50 bg-ivory/70 px-6 py-14 text-center">
           <LotusIcon className="h-8 w-12 text-gold" />
           <p className="sv-heading mt-3 text-3xl">Dishes coming soon</p>
@@ -106,61 +162,34 @@ export default function MenuShowcase({ category, items, subcategoryOrder = [] }:
   const spotlightLabel = labelOf(spotlight);
 
   return (
-    <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 py-8 sm:px-6 md:py-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-10 lg:px-10">
+    <div className={`${LAYOUT} ${isAll ? "" : SPOTLIGHT_COLUMNS}`}>
       {/* Spotlight: pinned beside the grid on laptops */}
-      <div ref={spotlightRef} className="min-w-0 scroll-mt-24 lg:sticky lg:top-24 lg:self-start">
-        <DishSpotlight
-          item={spotlight}
-          eyebrow={spotlightLabel || category}
-          position={spotlightIndex + 1}
-          total={visible.length}
-          direction={direction}
-          onPrev={() => step(-1)}
-          onNext={() => step(1)}
-        />
-      </div>
+      {!isAll && (
+        <div ref={spotlightRef} className="min-w-0 scroll-mt-24 lg:sticky lg:top-24 lg:self-start">
+          <DishSpotlight
+            item={spotlight}
+            eyebrow={spotlightLabel || category}
+            position={spotlightIndex + 1}
+            total={visible.length}
+            direction={direction}
+            onPrev={() => step(-1)}
+            onNext={() => step(1)}
+          />
+        </div>
+      )}
 
       {/* Grid */}
       <div className="min-w-0">
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-          <h2 className="sv-heading text-3xl sm:text-4xl">{category}</h2>
+          <h2 className="sv-heading text-3xl sm:text-4xl">{isAll ? "Our Full Menu" : category}</h2>
           <p className={`text-xl text-terracotta ${caveat.className}`}>
             {dishCount(items.length)} from our traditional kitchen
           </p>
         </div>
 
-        {showPills && (
-          <div className="relative -mx-4 mt-4 sm:mx-0">
-            <div
-              role="group"
-              aria-label={`Filter ${category} dishes`}
-              className="hide-scrollbar flex gap-2 overflow-x-auto px-4 sm:flex-wrap sm:overflow-visible sm:px-0"
-            >
-              {subcategories.map((subcategory) => {
-                const active = currentSubcategory === subcategory;
-                const count = items.filter((item) => subcategoryOf(item) === subcategory).length;
-                return (
-                  <button
-                    key={subcategory}
-                    type="button"
-                    onClick={() => filterBy(subcategory)}
-                    aria-pressed={active}
-                    className={`group sv-chip shrink-0 whitespace-nowrap py-1.5 text-sm ${active ? "sv-chip-active" : ""}`}
-                  >
-                    {subcategory}
-                    <span
-                      className={`ml-1.5 text-xs group-hover:text-saffron-deep/80 ${active ? "text-ivory/80" : "text-ink-muted"}`}
-                    >
-                      {count}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        )}
+        {pills}
 
-        <motion.ul layout={!reduceMotion} className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 2xl:grid-cols-4">
+        <motion.ul layout={!reduceMotion} className={`${TILES} ${tileColumns(isAll)}`}>
           <AnimatePresence initial={false} mode="popLayout">
             {visible.map((item, index) => (
               <motion.li
@@ -175,8 +204,8 @@ export default function MenuShowcase({ category, items, subcategoryOrder = [] }:
                 <DishTile
                   item={item}
                   label={labelOf(item)}
-                  selected={index === spotlightIndex}
-                  onSelect={() => pick(item, index)}
+                  selected={!isAll && index === spotlightIndex}
+                  onSelect={isAll ? undefined : () => pick(item, index)}
                 />
               </motion.li>
             ))}
@@ -188,18 +217,19 @@ export default function MenuShowcase({ category, items, subcategoryOrder = [] }:
 }
 
 // Placeholder shown while the dishes load, in the same shape as the showcase
-export function MenuShowcaseSkeleton() {
+export function MenuShowcaseSkeleton({ category }: { category: string }) {
+  const isAll = category === "All";
   return (
     <div
-      className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 py-8 sm:px-6 md:py-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-10 lg:px-10"
+      className={`${LAYOUT} ${isAll ? "" : SPOTLIGHT_COLUMNS}`}
       aria-busy="true"
       aria-label="Loading the menu"
     >
-      <div className="h-[26rem] animate-pulse rounded-[2rem] bg-maroon/15 lg:h-[34rem]" />
+      {!isAll && <div className="h-[26rem] animate-pulse rounded-[2rem] bg-maroon/15 lg:h-[34rem]" />}
       <div>
         <div className="h-10 w-56 animate-pulse rounded-full bg-cream" />
-        <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 2xl:grid-cols-4">
-          {Array.from({ length: 6 }, (_, index) => (
+        <div className={`${TILES} ${tileColumns(isAll)}`}>
+          {Array.from({ length: isAll ? 10 : 6 }, (_, index) => (
             <div key={index} className="aspect-[7/6] animate-pulse rounded-[1.4rem] bg-cream/80" />
           ))}
         </div>

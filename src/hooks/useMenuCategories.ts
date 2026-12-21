@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { FOOD_MENU_ITEMS } from "@/constants/headerContent";
 import { SUBCATEGORY_ORDER } from "@/constants/itemSubcategories";
 
 export interface MenuCategory {
@@ -9,9 +8,9 @@ export interface MenuCategory {
   subcategories: string[];
 }
 
-const DEFAULT_CATEGORIES: MenuCategory[] = FOOD_MENU_ITEMS.filter((item) => item.name !== "All").map((item) => ({
-  name: item.name,
-  subcategories: SUBCATEGORY_ORDER[item.name] || [],
+const DEFAULT_CATEGORIES: MenuCategory[] = Object.entries(SUBCATEGORY_ORDER).map(([name, subcategories]) => ({
+  name,
+  subcategories,
 }));
 
 // Categories managed in the dashboard; falls back to the built-in list when none are stored

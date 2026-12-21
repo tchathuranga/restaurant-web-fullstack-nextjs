@@ -7,13 +7,16 @@ import { ItemProps } from "@/types/item";
 import { fetchAllItems } from "@/services/itemService";
 import SectionHeading from "@/components/common/SectionHeading";
 
+// Dishes shown per category; the full list is on the Food Menu page
+const MAX_DISHES = 6;
+
 const PopularDishes = () => {
   const [selectedDish, setSelectedDish] = useState(0);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string>("");
   const [ItemData, setItemData] = useState<ItemProps[]>([]);
 
-  const dishes = ["North Indian", "South Indian", "Sweets"];
+  const dishes = ["North Indian", "South Indian", "Cafe"];
 
   useEffect(() => {
     const fetchItems = async () => {
@@ -38,7 +41,7 @@ const PopularDishes = () => {
 
   const filteredItems = ItemData.filter(
     (item) => item.category === dishes[selectedDish],
-  );
+  ).slice(0, MAX_DISHES);
 
   return (
     <div className="relative px-4 pb-6 md:px-10 md:pb-8 lg:px-30">
@@ -65,7 +68,7 @@ const PopularDishes = () => {
           className="py-8 md:py-12"
           eyebrow="From our kitchen"
           title="Popular Dishes"
-          subtitle="A taste of our most-loved North Indian, South Indian, and sweet specialties."
+          subtitle="A taste of our most-loved North Indian, South Indian, and cafe specialties."
         />
 
         <div className="mb-6 flex flex-wrap justify-center gap-2 md:mb-10 md:gap-4">

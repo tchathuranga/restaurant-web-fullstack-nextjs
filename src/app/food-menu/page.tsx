@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useCallback, useState, useEffect, Suspense } from "react";
+import { useMemo, useRef, useCallback, useState, useEffect, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
 import ManagedBanner from "@/components/common/ManagedBanner";
@@ -27,7 +27,7 @@ const BAR_HEIGHT = 76;
 function FoodMenuContent() {
   const showcaseRef = useRef<HTMLDivElement | null>(null);
   const sections = useMenuCategories();
-  const menuItems = sections;
+  const menuItems = useMemo(() => [{ name: "All" }, ...sections], [sections]);
   const searchParams = useSearchParams();
   const reduceMotion = useReducedMotion();
   const [selectedFilterIndex, setSelectedFilterIndex] = useState(0);
@@ -101,7 +101,7 @@ function FoodMenuContent() {
     const name = decodeURIComponent(category);
     setSelectedFilterIndex(indexOf(name));
     const showcase = showcaseRef.current;
-    if (!showcase) return;
+    if (name === "All" || !showcase) return;
 
     const align = () => showcase.scrollIntoView({ behavior: "instant", block: "start" });
     const observer = new ResizeObserver(align);
@@ -120,10 +120,25 @@ function FoodMenuContent() {
   }, [searchParams, loading, indexOf]);
   useEffect(() => () => stopHolding.current?.(), []);
 
-  // Falls back to the first category if the list changed (e.g. refreshed from the dashboard)
-  const selectedCategory = (menuItems[selectedFilterIndex] ?? menuItems[0])?.name ?? "";
-  const tabItems = ItemData.filter((item) => item.category === selectedCategory);
-  const subcategoryOrder = sections.find((section) => section.name === selectedCategory)?.subcategories;
+  // Falls back to All if the list changed (e.g. refreshed from the dashboard)
+  const selectedCategory = menuItems[selectedFilterIndex]?.name || "All";
+  // The All tab lists dishes in the menu's category and subcategory order; dishes from a
+  // category or subcategory that isn't on the menu (yet) go last
+  const rankIn = (names: string[], name: string) => {
+    const rank = names.indexOf(name);
+    return rank === -1 ? names.length : rank;
+  };
+  const categoryNames = sections.map((section) => section.name);
+  const subcategoriesOf = (name: string) => sections.find((section) => section.name === name)?.subcategories ?? [];
+  const tabItems =
+    selectedCategory === "All"
+      ? [...ItemData].sort(
+          (a, b) =>
+            rankIn(categoryNames, a.category) - rankIn(categoryNames, b.category) ||
+            rankIn(subcategoriesOf(a.category), a.subcategory) - rankIn(subcategoriesOf(b.category), b.subcategory)
+        )
+      : ItemData.filter((item) => item.category === selectedCategory);
+  const subcategoryOrder = subcategoriesOf(selectedCategory);
 
   return (
     <div>
@@ -152,7 +167,7 @@ function FoodMenuContent() {
         )}
 
         {loading ? (
-          <MenuShowcaseSkeleton />
+          <MenuShowcaseSkeleton category={selectedCategory} />
         ) : (
           !error && (
             <motion.div

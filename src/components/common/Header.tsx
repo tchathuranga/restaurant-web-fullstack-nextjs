@@ -11,7 +11,7 @@ const Header = () => {
 
   return (
     <header className="relative z-50 border-b  bg-ivory/95 backdrop-blur-md">
-      <div className="container mx-auto px-4 py-4">
+      <div className="container mx-auto px-4 pt-2 pb-4 lg:pb-0">
         <div className="flex justify-center">
           <Link href="/" className="cursor-pointer" onClick={() => menu.setActiveLink("")}>
             <Image
@@ -26,7 +26,7 @@ const Header = () => {
         </div>
       </div>
 
-      <div className="container mx-auto kolam-border px-4 py-3 pb-5">
+      <div className="container mx-auto kolam-border px-4 pt-3 pb-5 lg:-mt-2 lg:pt-0">
         <DesktopNav menu={menu} />
         <MobileNav menu={menu} />
       </div>

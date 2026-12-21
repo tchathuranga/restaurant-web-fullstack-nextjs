@@ -12,6 +12,7 @@ export default function CateringMenu() {
   const [error, setError] = useState<string>("");
   const [ItemData, setItemData] = useState<ItemProps[]>([]);
 
+  // Categories, or a subcategory such as Cafe's Sweets
   const dishes = ["North Indian", "South Indian", "Sweets"];
 
   useEffect(() => {
@@ -37,7 +38,7 @@ export default function CateringMenu() {
 
   // Filter items by selected category
   const filteredItems = ItemData.filter(
-    (item) => item.category === dishes[selectedDish],
+    (item) => item.category === dishes[selectedDish] || item.subcategory === dishes[selectedDish],
   );
 
   return (

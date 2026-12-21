@@ -41,7 +41,7 @@ export function useHeaderMenu() {
   const [showMobileMenu, setShowMobileMenu] = useState(false);
   const [hasNews, setHasNews] = useState(false);
   const { branches: storedBranches } = useBranches();
-  const foodMenuItems = useMenuCategories();
+  const foodMenuItems = [{ name: "All" }, ...useMenuCategories()];
 
   const branches: HeaderBranch[] = storedBranches.map((branch) => ({
     id: branch._id as string,
