@@ -2,7 +2,7 @@
 
 import ManagedBanner from "@/components/common/ManagedBanner";
 import { Lora } from "next/font/google";
-import { Check } from "lucide-react";
+import CateringHighlights from "@/components/outdoor-catering/CateringHighlights";
 import EventCatering from "@/components/outdoor-catering/EventCatering";
 import CateringMenu from "@/components/outdoor-catering/CateringMenu";
 import BookingAndInquiries from "@/components/outdoor-catering/BookingAndInquiries";
@@ -36,32 +36,12 @@ export default function OutdoorCatering() {
             subtitle="We bring the flavors and warmth of traditional Indian cooking to weddings, ceremonies, and gatherings."
           />
 
-          <ul className="mx-auto max-w-3xl space-y-4 px-2 text-base text-ink-muted">
-            {[
-              "100% Pure Vegetarian & Authentic Indian Dishes",
-              "Customized Menu Options to Suit Your Event",
-              "Professional, Timely Service with Attention to Detail",
-              "Hygienic Preparation & Fresh Ingredients",
-              "Experienced Staff with a Passion for Hospitality",
-            ].map((item) => (
-              <li key={item} className="sv-card flex items-center gap-3 px-4 py-3">
-                <span className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-peacock text-ivory">
-                  <Check className="h-4 w-4" strokeWidth={3} />
-                </span>
-                {item}
-              </li>
-            ))}
-          </ul>
+          <CateringHighlights />
         </div>
       </SlideUpSection>
 
       <SlideUpSection>
         <EventCatering />
-      </SlideUpSection>
-
-      
-      <SlideUpSection>
-        <CateringMenu />
       </SlideUpSection>
       
       <SlideUpSection>

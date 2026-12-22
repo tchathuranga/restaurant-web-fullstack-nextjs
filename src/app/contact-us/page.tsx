@@ -36,7 +36,7 @@ export default function ContactUs() {
       </SlideUpSection>
       
       <SlideUpSection>
-        <div id="send-message">
+        <div id="send-message" className="scroll-mt-[76px]">
           <SendMessage />
         </div>
       </SlideUpSection>

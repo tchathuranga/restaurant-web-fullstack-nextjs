@@ -1,6 +1,12 @@
 import Image from "next/image";
-import { Facebook, Mail, Phone } from "lucide-react";
-import { CONTACT_EMAIL, CONTACT_FACEBOOK, CONTACT_PHONE, FOOTER_TAGLINE } from "@/constants/footerContent";
+import { Facebook, Mail, MessageCircle, Phone } from "lucide-react";
+import {
+  CONTACT_EMAIL,
+  CONTACT_FACEBOOK,
+  CONTACT_PHONE,
+  CONTACT_WHATSAPP,
+  FOOTER_TAGLINE,
+} from "@/constants/footerContent";
 import { BranchListItem, FacebookLink, FooterBranch, notoSans } from "@/components/footer/shared";
 import FooterOrderPicker, { FooterOrderBranch } from "@/components/footer/FooterOrderPicker";
 
@@ -43,6 +49,12 @@ export default function FooterMobile({
             icon={<Phone className="w-3 h-3 text-white/90" strokeWidth={2} />}
             href={CONTACT_PHONE.href}
             label={CONTACT_PHONE.label}
+          />
+          <ContactRow
+            icon={<MessageCircle className="w-3 h-3 text-white/90" strokeWidth={2} />}
+            href={CONTACT_WHATSAPP.href}
+            label={CONTACT_WHATSAPP.label}
+            external
           />
           <ContactRow
             icon={<Mail className="w-3 h-3 text-white/90" strokeWidth={2} />}

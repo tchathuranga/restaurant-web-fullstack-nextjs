@@ -67,3 +67,23 @@ export function branchMapUrl(branch: Pick<BranchProps, "name" | "address" | "map
   const query = encodeURIComponent(`${branch.name}, ${branch.address}`);
   return `https://www.google.com/maps/search/?api=1&query=${query}`;
 }
+
+// Digits only, with a Sri Lankan local number ("011 259 6597", "077...") turned into the international form
+function internationalDigits(phone: string): string {
+  const digits = phone.replace(/\D/g, "");
+  if (digits.startsWith("94")) return digits;
+  if (digits.startsWith("0")) return `94${digits.slice(1)}`;
+  return digits;
+}
+
+// tel: link for a phone number as written on the website
+export function telHref(phone: string): string {
+  return `tel:+${internationalDigits(phone)}`;
+}
+
+// wa.me chat link with an optional pre-filled message, or "" when the branch has no WhatsApp number
+export function whatsappHref(whatsapp: string | undefined, message?: string): string {
+  const digits = whatsapp ? internationalDigits(whatsapp) : "";
+  if (!digits) return "";
+  return `https://wa.me/${digits}${message ? `?text=${encodeURIComponent(message)}` : ""}`;
+}

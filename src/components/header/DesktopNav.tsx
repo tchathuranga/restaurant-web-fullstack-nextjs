@@ -17,7 +17,7 @@ const onMouseHover = (open: () => void) => (event: PointerEvent) => {
 // The grid's side columns share the space left by the links, so the buttons can never run into them.
 export default function DesktopNav({ menu }: { menu: HeaderMenu }) {
   return (
-    <div className="hidden lg:grid grid-cols-[1fr_auto_1fr] items-center gap-4">
+    <div className="hidden xl:grid grid-cols-[1fr_auto_1fr] items-center gap-4">
       <div data-header-menu className="relative justify-self-start">
         <button
           onClick={menu.toggleOpeningHours}
@@ -25,8 +25,8 @@ export default function DesktopNav({ menu }: { menu: HeaderMenu }) {
           className="sv-btn-outline whitespace-nowrap text-sm"
         >
           <ClockIcon className="w-4 h-4 shrink-0" />
-          <span className="xl:hidden">Opening hours</span>
-          <span className="hidden xl:inline">Opening hours</span>
+          <span className="2xl:hidden">Hours</span>
+          <span className="hidden 2xl:inline">Opening hours</span>
         </button>
 
         {menu.showOpeningHours && (
@@ -36,7 +36,7 @@ export default function DesktopNav({ menu }: { menu: HeaderMenu }) {
         )}
       </div>
 
-      <nav className="flex items-center gap-5 xl:gap-8">
+      <nav className="flex items-center gap-5 2xl:gap-8">
         <div data-header-menu className="relative">
           <div className="flex items-center">
             <Link

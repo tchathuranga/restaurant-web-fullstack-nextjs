@@ -11,7 +11,7 @@ const Header = () => {
 
   return (
     <header className="relative z-50 border-b  bg-ivory/95 backdrop-blur-md">
-      <div className="container mx-auto px-4 pt-2 pb-4 lg:pb-0">
+      <div className="container mx-auto px-4 pt-2 pb-4 xl:pb-0">
         <div className="flex justify-center">
           <Link href="/" className="cursor-pointer" onClick={() => menu.setActiveLink("")}>
             <Image
@@ -19,14 +19,14 @@ const Header = () => {
               alt="Sri Vihar Logo"
               width={200}
               height={60}
-              className="object-contain lg:w-[300px] lg:h-[100px]"
+              className="object-contain xl:w-[300px] xl:h-[100px]"
               priority
             />
           </Link>
         </div>
       </div>
 
-      <div className="container mx-auto kolam-border px-4 pt-3 pb-5 lg:-mt-2 lg:pt-0">
+      <div className="container mx-auto kolam-border px-4 pt-3 pb-5 xl:-mt-2 xl:pt-0">
         <DesktopNav menu={menu} />
         <MobileNav menu={menu} />
       </div>

@@ -1,10 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Facebook, Mail, Phone } from "lucide-react";
+import { Facebook, Mail, MessageCircle, Phone } from "lucide-react";
 import {
   CONTACT_EMAIL,
   CONTACT_FACEBOOK,
   CONTACT_PHONE,
+  CONTACT_WHATSAPP,
   FOOTER_QUICK_LINKS,
   FOOTER_TAGLINE,
 } from "@/constants/footerContent";
@@ -32,6 +33,17 @@ export default function FooterDesktop({ branches, orderBranches }: FooterDesktop
             <Phone className="w-4 h-4 text-white/80 flex-shrink-0" strokeWidth={1.5} fill="currentColor" />
             <a href={CONTACT_PHONE.href} className={`text-white/80 ${notoSans.className}`}>
               {CONTACT_PHONE.label}
+            </a>
+          </div>
+          <div className="flex items-center gap-3">
+            <MessageCircle className="w-4 h-4 text-white/80 flex-shrink-0" strokeWidth={1.5} />
+            <a
+              href={CONTACT_WHATSAPP.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`text-white/80 transition-colors hover:text-gold-soft ${notoSans.className}`}
+            >
+              {CONTACT_WHATSAPP.label}
             </a>
           </div>
           <div className="flex items-center gap-3">

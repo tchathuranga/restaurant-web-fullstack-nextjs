@@ -42,14 +42,15 @@ export function formText(formData: FormData, key: string): string {
   return typeof value === 'string' ? value.trim() : '';
 }
 
-// Sends a form submission to the restaurant's inbox and builds the JSON reply the forms expect
-export async function sendNotificationEmail(email: NotificationEmail) {
-  const failure = `Failed to send ${email.kind}`;
+type DeliveryResult = { ok: true; id?: string } | { ok: false; details: string };
+
+// Sends a form submission to the restaurant's inbox
+export async function deliverNotificationEmail(email: NotificationEmail): Promise<DeliveryResult> {
   try {
     const to = process.env.SEND_EMAIL_TO;
     if (!process.env.RESEND_API_KEY || !to) {
       console.error('[Email Error] RESEND_API_KEY or SEND_EMAIL_TO is not set');
-      return NextResponse.json({ error: failure, details: 'Email is not configured' }, { status: 500 });
+      return { ok: false, details: 'Email is not configured' };
     }
 
     const resend = new Resend(process.env.RESEND_API_KEY);
@@ -65,14 +66,22 @@ export async function sendNotificationEmail(email: NotificationEmail) {
 
     if (result.error) {
       console.error('[Email Error] Resend API error:', result.error);
-      return NextResponse.json({ error: failure, details: result.error.message }, { status: 500 });
+      return { ok: false, details: result.error.message };
     }
-
-    const sent = email.kind.charAt(0).toUpperCase() + email.kind.slice(1);
-    return NextResponse.json({ success: true, message: `${sent} sent successfully`, messageId: result.data?.id });
+    return { ok: true, id: result.data?.id };
   } catch (error) {
     const details = error instanceof Error ? error.message : String(error);
-    console.error(`[Email Error] ${failure}:`, details);
-    return NextResponse.json({ error: failure, details }, { status: 500 });
+    console.error(`[Email Error] Failed to send ${email.kind}:`, details);
+    return { ok: false, details };
   }
+}
+
+// Sends a form submission and builds the JSON reply the forms expect
+export async function sendNotificationEmail(email: NotificationEmail) {
+  const result = await deliverNotificationEmail(email);
+  if (!result.ok) {
+    return NextResponse.json({ error: `Failed to send ${email.kind}`, details: result.details }, { status: 500 });
+  }
+  const sent = email.kind.charAt(0).toUpperCase() + email.kind.slice(1);
+  return NextResponse.json({ success: true, message: `${sent} sent successfully`, messageId: result.id });
 }

@@ -1,7 +1,9 @@
 export const NAVIGATION_LINKS = [
     { name: 'Outdoor Catering', href: '/outdoor-catering' },
+    { name: 'Function Booking', href: '/function-booking' },
     { name: 'Join the Team', href: '/join-the-team' },
     { name: 'Contact Us', href: '/contact-us' },
+    { name: 'Feedback', href: '/feedback' },
     { name: 'News Feed', href: '/news-feed' },
     { name: 'Our Story', href: '/our-story' },
 ];

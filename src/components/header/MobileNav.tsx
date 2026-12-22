@@ -15,7 +15,7 @@ export default function MobileNav({ menu }: { menu: HeaderMenu }) {
 
   return (
     <>
-      <div className="lg:hidden flex items-center justify-between">
+      <div className="xl:hidden flex items-center justify-between">
         <div data-header-menu className="relative">
           <button onClick={menu.toggleOpeningHours} className="sv-btn-outline whitespace-nowrap px-3 text-xs sm:text-sm">
             <ClockIcon className="w-3 h-3 shrink-0 sm:w-4 sm:h-4" />
@@ -71,7 +71,7 @@ export default function MobileNav({ menu }: { menu: HeaderMenu }) {
       </div>
 
       {menu.showMobileMenu && (
-        <div data-header-menu className="relative z-50 mt-4 rounded-2xl border border-gold/40 bg-ivory shadow-lg lg:hidden">
+        <div data-header-menu className="relative z-50 mt-4 rounded-2xl border border-gold/40 bg-ivory shadow-lg xl:hidden">
           <div className="py-2">
             <Link
               href="/"
