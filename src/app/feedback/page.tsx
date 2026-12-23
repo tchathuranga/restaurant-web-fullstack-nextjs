@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Lora } from "next/font/google";
-import { MailCheck } from "lucide-react";
+import { ArrowRight, MailCheck, Phone } from "lucide-react";
 import ManagedBanner from "@/components/common/ManagedBanner";
 import SlideUpSection from "@/components/common/SlideUpSection";
 import { OrnamentDivider } from "@/components/common/IndianMotifs";
@@ -18,10 +18,10 @@ export default function FeedbackPage() {
     <div>
       <ManagedBanner
         page="feedback"
-        singleImage="/images/contactUsBanner2.png"
+        singleImage="/images/feedback-banner.jpg"
         content={{
           title: "Share Your Feedback",
-          subtitle: "Every visit matters to us.",
+          subtitle: "Every visit matters to us",
           titleFont: lora,
           titleFontSize: "font-medium",
         }}
@@ -53,13 +53,14 @@ export default function FeedbackPage() {
               kitchen concerns at the relevant branch. If your note involves a recent dine-in, takeaway, or delivery order and you
               would like a direct reply, please include your contact details and order or visit information.
             </p>
-            <p className="mt-6 border-t border-gold/30 pt-4 text-sm text-ink-muted">
-              Have a general question or a reservation request?{" "}
-              <Link href="/contact-us" className="font-semibold text-saffron-deep underline-offset-2 hover:underline">
+            <div className="mt-6 border-t border-gold/30 pt-5">
+              <p className="mb-3 font-medium text-ink">Have a general question or a reservation request?</p>
+              <Link href="/contact-us" className="sv-btn w-full sm:w-auto">
+                <Phone className="h-4 w-4" aria-hidden="true" />
                 Contact us
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
-              .
-            </p>
+            </div>
           </aside>
 
           <FeedbackForm />

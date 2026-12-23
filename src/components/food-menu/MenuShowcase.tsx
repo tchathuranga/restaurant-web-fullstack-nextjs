@@ -39,7 +39,7 @@ const tileColumns = (isAll: boolean) => (isAll ? "lg:grid-cols-4 xl:grid-cols-5"
 
 // One tab of the menu: a large spotlight on the left (on top on phones) and a grid of every
 // dish beside it. Choosing a dish puts it in the spotlight; subcategory pills narrow the grid.
-// Subcategories without dishes stay listed, marked unavailable.
+// Subcategories without dishes are left out.
 // The All tab is just the grid.
 export default function MenuShowcase({ category, items, subcategoryOrder = [] }: MenuShowcaseProps) {
   const isAll = category === "All";
@@ -50,18 +50,19 @@ export default function MenuShowcase({ category, items, subcategoryOrder = [] }:
   const [direction, setDirection] = useState<1 | -1>(1);
 
   const names = Array.from(new Set(items.map(subcategoryOf)));
+  // Only subcategories that have dishes, in the dashboard's order
   const subcategories = [
-    ...subcategoryOrder,
+    ...subcategoryOrder.filter((name) => names.includes(name)),
     ...names.filter((name) => !subcategoryOrder.includes(name)).sort(),
   ];
   // Pills only help when the category is actually split up; the All tab has none
   const showPills = !isAll && subcategories.length > 1;
   // There is no "All" pill, so a split category always shows one subcategory: the one picked,
-  // or the first that has dishes until a pill is chosen
+  // or the first until a pill is chosen
   const currentSubcategory = showPills
     ? activeSubcategory && names.includes(activeSubcategory)
       ? activeSubcategory
-      : subcategories.find((name) => names.includes(name)) ?? null
+      : subcategories[0] ?? null
     : null;
 
   // Within a category, dishes follow the dashboard's subcategory order (the All tab arrives
@@ -110,19 +111,6 @@ export default function MenuShowcase({ category, items, subcategoryOrder = [] }:
         {subcategories.map((subcategory) => {
           const active = currentSubcategory === subcategory;
           const count = items.filter((item) => subcategoryOf(item) === subcategory).length;
-          if (count === 0) {
-            return (
-              <button
-                key={subcategory}
-                type="button"
-                disabled
-                className="sv-chip pointer-events-none shrink-0 whitespace-nowrap py-1.5 text-sm opacity-60"
-              >
-                {subcategory}
-                <span className="ml-1.5 text-xs italic">Unavailable</span>
-              </button>
-            );
-          }
           return (
             <button
               key={subcategory}

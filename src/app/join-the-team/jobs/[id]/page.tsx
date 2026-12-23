@@ -82,7 +82,8 @@ export default function JobDetailPage({ params }: PageProps) {
   return (
     <div>
       <ManagedBanner page="join-the-team"
-        singleImage="/images/joinTheTeamBanner.png"
+        keepTitle
+        singleImage="/images/join-the-team-banner.jpg"
         content={{
           title: vacancyData.title,
           subtitle: "Join Our Team",

@@ -21,7 +21,7 @@ export default function ContactUs() {
   return (
     <div>
       <ManagedBanner page="contact-us"
-        singleImage="/images/contactUsBanner.png"
+        singleImage="/images/contact-us-banner.jpg"
         content={{
           title: "Contact Us",
           subtitle: "We would love to hear from you!",

@@ -23,7 +23,7 @@ export default function FunctionBookingPage() {
   useEffect(() => {
     let cancelled = false;
     getBanners().then((result) => {
-      if (!cancelled) setSavedImages(result.success && result.data ? result.data : {});
+      if (!cancelled) setSavedImages(result.success && result.data ? result.data.images : {});
     });
     return () => {
       cancelled = true;
@@ -36,10 +36,10 @@ export default function FunctionBookingPage() {
     <div>
       <ManagedBanner
         page="function-booking"
-        singleImage="/images/outdoorCateringBanner.png"
+        singleImage="/images/function-booking-banner.jpg"
         content={{
           title: "Function Booking",
-          subtitle: "Birthdays · Parties · VIP dining",
+          subtitle: "Make every celebration memorable with us",
           titleFont: lora,
           titleFontSize: "font-medium",
         }}

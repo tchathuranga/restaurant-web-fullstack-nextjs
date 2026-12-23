@@ -50,10 +50,10 @@ export default function NewsFeed() {
     return (
         <div>
             <ManagedBanner page="news-feed"
-                singleImage="/images/newsFeedBanner.png"
+                singleImage="/images/news-feed-banner.jpg"
                 content={{
                     title: "News & Updates",
-                    subtitle: "Stay updated with the latest news, offers, and events straight from your favorite Indian kitchen.",
+                    subtitle: "Stay updated with the latest news, offers, and events straight from your favorite Indian kitchen",
                     titleFont: lora,
                     subtitleFont: notoSans,
                     titleFontSize: "font-medium",

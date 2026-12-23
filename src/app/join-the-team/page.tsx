@@ -44,7 +44,7 @@ export default function JoinTheTeam() {
   return (
     <div>
       <ManagedBanner page="join-the-team"
-        singleImage="/images/joinTheTeamBanner.png"
+        singleImage="/images/join-the-team-banner.jpg"
         content={{
           title: "Join Our Team",
           subtitle: "Be part of our culinary journey",
