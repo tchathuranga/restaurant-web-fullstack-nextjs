@@ -18,10 +18,10 @@ export default function OutdoorCatering() {
   return (
     <div>
       <ManagedBanner page="outdoor-catering"
-        singleImage="/images/outdoorCateringBanner.png"
+        singleImage="/images/outdoor-catering-banner.jpg"
         content={{
           title: "Catering Services",
-          subtitle: "Bringing Traditional Flavors to Your Special Occasions.",
+          subtitle: "Bringing Traditional Flavors to Your Special Occasions",
           titleFont: lora,
           titleFontSize: "font-medium",
         }}

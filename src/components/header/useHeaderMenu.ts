@@ -82,12 +82,18 @@ export function useHeaderMenu() {
 
   const anyMenuOpen = showOpeningHours || showOrderOnline || showFoodMenu || showMobileMenu;
 
+  // Every way of closing the Order Online panel also clears the chosen branch, so it always reopens on the branch list
+  const setOrderOnlineOpen = useCallback((open: boolean) => {
+    setShowOrderOnline(open);
+    if (!open) setSelectedOrderBranch(null);
+  }, []);
+
   const closeAllMenus = useCallback(() => {
     setShowOpeningHours(false);
-    setShowOrderOnline(false);
+    setOrderOnlineOpen(false);
     setShowFoodMenu(false);
     setShowMobileMenu(false);
-  }, []);
+  }, [setOrderOnlineOpen]);
 
   // While a menu is open, a press anywhere outside the menus and their buttons closes it, and so does Escape.
   // Menus and their buttons carry data-header-menu. A page-wide listener is used instead of a full-screen
@@ -115,7 +121,7 @@ export function useHeaderMenu() {
   const showOnly = (menu: "hours" | "food" | "order") => {
     setShowOpeningHours(menu === "hours");
     setShowFoodMenu(menu === "food");
-    setShowOrderOnline(menu === "order");
+    setOrderOnlineOpen(menu === "order");
   };
 
   return {
@@ -130,19 +136,21 @@ export function useHeaderMenu() {
     showOpeningHours,
     openOpeningHours: () => showOnly("hours"),
     toggleOpeningHours: () => (showOpeningHours ? setShowOpeningHours(false) : showOnly("hours")),
+    hideOpeningHours: () => setShowOpeningHours(false),
 
     showFoodMenu,
     openFoodMenu: () => showOnly("food"),
     toggleFoodMenu: () => (showFoodMenu ? setShowFoodMenu(false) : showOnly("food")),
+    hideFoodMenu: () => setShowFoodMenu(false),
     handleFoodMenuItemClick,
 
     showOrderOnline,
     openOrderOnline: () => showOnly("order"),
-    toggleOrderOnline: () => (showOrderOnline ? setShowOrderOnline(false) : showOnly("order")),
-    // Called after an Uber/PickMe link is chosen: reset the branch so the next open starts from the branch list
+    toggleOrderOnline: () => (showOrderOnline ? setOrderOnlineOpen(false) : showOnly("order")),
+    hideOrderOnline: () => setOrderOnlineOpen(false),
+    // Called after an Uber/PickMe link is chosen
     closeOrderOnline: () => {
-      setShowOrderOnline(false);
-      setSelectedOrderBranch(null);
+      setOrderOnlineOpen(false);
       setShowMobileMenu(false);
     },
     selectedOrderBranch,

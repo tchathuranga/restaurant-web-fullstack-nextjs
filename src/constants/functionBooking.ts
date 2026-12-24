@@ -20,8 +20,8 @@ export const FUNCTION_SECTIONS: FunctionSection[] = [
     body: "Whether you are planning a lively kids’ birthday, a family dinner, or a milestone celebration with friends, Sri Vihar offers welcoming spaces and freshly prepared vegetarian favourites that everyone at the table will love. Let our team handle the service while you focus on celebrating.",
     inquiry: "Birthday Booking Inquiry",
     imageKey: "function-booking-birthday",
-    fallbackImage: "/images/here-slider/hero-2.png",
-    imageAlt: "A festive table of traditional Indian vegetarian dishes and thalis laid out for a birthday celebration",
+    fallbackImage: "/images/function-booking/birthday-celebration.jpg",
+    imageAlt: "Children laughing around a party table as a boy blows out the candles on his birthday cake, with gold and peach balloons behind them",
   },
   {
     id: "party",
@@ -30,8 +30,8 @@ export const FUNCTION_SECTIONS: FunctionSection[] = [
     body: "From family get-togethers and festive celebrations to office parties and group feasts, our restaurants are equipped to host gatherings big and small. Enjoy aromatic curries, signature dosas, fresh breads, and attentive hospitality customized to suit your group.",
     inquiry: "Party Booking Inquiry",
     imageKey: "function-booking-party",
-    fallbackImage: "/images/here-slider/hero-1.png",
-    imageAlt: "A generous spread of Indian vegetarian curries, breads and sharing dishes for a group",
+    fallbackImage: "/images/function-booking/party-thali-dinner.jpg",
+    imageAlt: "Friends in festive Indian wear sharing vegetarian thalis, sweets and copper tumblers at a candlelit table",
   },
   {
     id: "vip",
@@ -40,7 +40,7 @@ export const FUNCTION_SECTIONS: FunctionSection[] = [
     body: "Hosting business partners, special guests, or an intimate private dinner? Our VIP dining experience offers dedicated service, comfortable priority seating, and carefully curated vegetarian dining delivered with discretion and care.",
     inquiry: "VIP Booking Inquiry",
     imageKey: "function-booking-vip",
-    fallbackImage: "/images/here-slider/hero-3.png",
-    imageAlt: "An elegant table setting with carefully presented Indian vegetarian dishes in calm lighting",
+    fallbackImage: "/images/function-booking/vip-dining-room.jpg",
+    imageAlt: "An elegant dining room with carved white arches, a chandelier and tables set with upholstered wooden chairs",
   },
 ];

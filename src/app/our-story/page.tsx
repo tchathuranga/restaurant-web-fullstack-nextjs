@@ -46,7 +46,7 @@ export default function OurStory() {
         singleImage="/images/ourStoryBanner.jpeg"
         content={{
           title: "Our Story...",
-          subtitle: "Welcome to Sri Vihar Indian Restaurant.",
+          subtitle: "Welcome to Sri Vihar Indian Restaurant",
           titleFont: lora,
           subtitleFont: notoSans,
           titleFontSize: "font-medium",

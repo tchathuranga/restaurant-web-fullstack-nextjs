@@ -143,7 +143,7 @@ function FoodMenuContent() {
   return (
     <div>
       <ManagedBanner page="food-menu"
-        singleImage="/images/foodMenuBanner.png"
+        singleImage="/images/food-menu-banner.jpg"
         content={{
           title: "Our Menu",
           subtitle: "Authentic flavors, traditional recipes",
@@ -191,7 +191,7 @@ export default function FoodMenu() {
       fallback={
         <div>
           <ManagedBanner page="food-menu"
-            singleImage="/images/foodMenuBanner.png"
+            singleImage="/images/food-menu-banner.jpg"
             content={{
               title: "Our Menu",
               subtitle: "Authentic flavors, traditional recipes",

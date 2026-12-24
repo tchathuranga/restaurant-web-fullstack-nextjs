@@ -13,6 +13,8 @@ interface BannerButton {
 interface BannerContent {
   title?: string;
   subtitle?: string;
+  /** Where the subtitle button goes; without one the subtitle is not shown */
+  subtitleLink?: string;
   buttons?: BannerButton[];
   titleFont?: NextFont;
   subtitleFont?: NextFont;
@@ -182,8 +184,13 @@ const Banner = ({ content, singleImage, sliderImages }: BannerProps) => {
               </h1>
             )}
 
-            {content.subtitle && (
-              <p
+            {/* The subtitle is a button, shown only when the dashboard gives it a link */}
+            {content.subtitle && content.subtitleLink && (
+              <a
+                href={content.subtitleLink}
+                {...(/^https?:\/\//.test(content.subtitleLink)
+                  ? { target: "_blank", rel: "noopener noreferrer" }
+                  : {})}
                 className={`mb-6 inline-block rounded-full border border-gold/40 bg-maroon/35 px-5 py-2.5 backdrop-blur-sm lg:mb-8 ${content.subtitleFont?.className}`}
                 style={{
                   fontSize: "clamp(16px, 2.6vw, 22px)",
@@ -192,7 +199,7 @@ const Banner = ({ content, singleImage, sliderImages }: BannerProps) => {
                 }}
               >
                 {content.subtitle}
-              </p>
+              </a>
             )}
 
             {content.buttons && content.buttons.length > 0 && (

@@ -1,10 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import { useId, useState } from "react";
+import { PointerEvent, useEffect, useId, useRef, useState } from "react";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { OrderOption } from "@/components/header/useHeaderMenu";
 import { notoSans } from "@/components/footer/shared";
+import { useHoverMenu } from "@/hooks/useHoverMenu";
 
 export interface FooterOrderBranch {
   id: string;
@@ -28,12 +29,31 @@ interface FooterOrderPickerProps {
 export default function FooterOrderPicker({ branches, className = "", buttonsClassName }: FooterOrderPickerProps) {
   const [openOption, setOpenOption] = useState<OrderOption | null>(null);
   const panelId = useId();
+  // The list closes shortly after the mouse leaves the buttons and the list
+  const hover = useHoverMenu(() => setOpenOption(null));
+
+  // A mouse over a platform button opens its list straight away when none is open. Switching from an open list
+  // waits until the mouse rests on the other button: on desktop the buttons are stacked above the list, so the
+  // mouse passes over PickMe on its way down to the Uber Eats list.
+  const switchTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const cancelSwitch = () => {
+    if (switchTimer.current) clearTimeout(switchTimer.current);
+    switchTimer.current = null;
+  };
+  useEffect(() => cancelSwitch, []);
+
+  const onPlatformPointerEnter = (option: OrderOption) => (event: PointerEvent) => {
+    if (event.pointerType !== "mouse") return;
+    cancelSwitch();
+    if (openOption === null) setOpenOption(option);
+    else if (openOption !== option) switchTimer.current = setTimeout(() => setOpenOption(option), 300);
+  };
 
   const openPlatform = PLATFORMS.find((platform) => platform.option === openOption);
   const availableBranches = openOption ? branches.filter((branch) => branch.orderLinks[openOption]) : [];
 
   return (
-    <div className={className}>
+    <div {...hover} className={className}>
       <div className={buttonsClassName}>
         {PLATFORMS.map((platform) => (
           <OrderPlatformButton
@@ -43,6 +63,8 @@ export default function FooterOrderPicker({ branches, className = "", buttonsCla
             active={openOption === platform.option}
             controls={panelId}
             onClick={() => setOpenOption((current) => (current === platform.option ? null : platform.option))}
+            onPointerEnter={onPlatformPointerEnter(platform.option)}
+            onPointerLeave={cancelSwitch}
           />
         ))}
       </div>
@@ -93,14 +115,26 @@ interface OrderPlatformButtonProps {
   active: boolean;
   controls: string;
   onClick: () => void;
+  onPointerEnter: (event: PointerEvent) => void;
+  onPointerLeave: () => void;
 }
 
 // Card-style button for a delivery platform: logo tile, label and a chevron that turns while its branch list is open
-function OrderPlatformButton({ label, logo, active, controls, onClick }: OrderPlatformButtonProps) {
+function OrderPlatformButton({
+  label,
+  logo,
+  active,
+  controls,
+  onClick,
+  onPointerEnter,
+  onPointerLeave,
+}: OrderPlatformButtonProps) {
   return (
     <button
       type="button"
       onClick={onClick}
+      onPointerEnter={onPointerEnter}
+      onPointerLeave={onPointerLeave}
       aria-expanded={active}
       aria-controls={controls}
       className={`group relative flex w-full min-w-0 items-center gap-3 overflow-hidden rounded-xl border py-2 pl-2 pr-3 shadow-sm backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-gold/70 hover:bg-white/15 hover:shadow-lg hover:shadow-black/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-maroon active:translate-y-0 ${

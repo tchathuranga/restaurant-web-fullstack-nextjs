@@ -70,9 +70,9 @@ export default function Home() {
     <div>
       <ManagedBanner page="home"
         sliderImages={[
-          "/images/here-slider/hero-1.png",
-          "/images/here-slider/hero-2.png",
-          "/images/here-slider/hero-3.png",
+          "/images/hero-slider/hero-1.jpg",
+          "/images/hero-slider/hero-2.jpg",
+          "/images/hero-slider/hero-3.jpg",
         ]}
         content={{
           title: "Authentic Indian Cuisine!",

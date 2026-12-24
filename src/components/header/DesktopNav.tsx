@@ -1,27 +1,25 @@
-import { PointerEvent } from "react";
 import Link from "next/link";
 import { ShoppingBag } from "lucide-react";
 import { BranchHoursList, OrderBranchList, OrderOptionLinks } from "@/components/header/BranchPanels";
 import { ChevronDownIcon, ClockIcon } from "@/components/header/icons";
 import { HeaderMenu } from "@/components/header/useHeaderMenu";
+import { useHoverMenu } from "@/hooks/useHoverMenu";
 
 const linkClass = (active: boolean) => (active ? "text-saffron" : "text-ink hover:text-saffron");
-
-// Hover opens a menu only for a real mouse. A tap on a touch screen fires a hover and then a
-// click, which would open the menu and close it again straight away.
-const onMouseHover = (open: () => void) => (event: PointerEvent) => {
-  if (event.pointerType === "mouse") open();
-};
 
 // Header row for large screens: opening hours on the left, links in the centre, ordering on the right.
 // The grid's side columns share the space left by the links, so the buttons can never run into them.
 export default function DesktopNav({ menu }: { menu: HeaderMenu }) {
+  // A mouse opens each dropdown on entering and closes it shortly after leaving
+  const hoursHover = useHoverMenu(menu.hideOpeningHours, menu.openOpeningHours);
+  const foodHover = useHoverMenu(menu.hideFoodMenu, menu.openFoodMenu);
+  const orderHover = useHoverMenu(menu.hideOrderOnline, menu.openOrderOnline);
+
   return (
     <div className="hidden xl:grid grid-cols-[1fr_auto_1fr] items-center gap-4">
-      <div data-header-menu className="relative justify-self-start">
+      <div data-header-menu {...hoursHover} className="relative justify-self-start">
         <button
           onClick={menu.toggleOpeningHours}
-          onPointerEnter={onMouseHover(menu.openOpeningHours)}
           className="sv-btn-outline whitespace-nowrap text-sm"
         >
           <ClockIcon className="w-4 h-4 shrink-0" />
@@ -30,19 +28,21 @@ export default function DesktopNav({ menu }: { menu: HeaderMenu }) {
         </button>
 
         {menu.showOpeningHours && (
-          <div className="absolute top-full left-0 z-50 mt-2 w-[28rem] max-w-[calc(100vw-2rem)] overflow-hidden rounded-3xl border border-gold/40 bg-ivory shadow-xl">
-            <BranchHoursList branches={menu.branches} addressClassName="pr-18" />
+          // The padding bridges the gap under the button, so moving the mouse down to the panel doesn't count as leaving
+          <div className="absolute top-full left-0 z-50 w-[28rem] max-w-[calc(100vw-2rem)] pt-2">
+            <div className="overflow-hidden rounded-3xl border border-gold/40 bg-ivory shadow-xl">
+              <BranchHoursList branches={menu.branches} addressClassName="pr-18" />
+            </div>
           </div>
         )}
       </div>
 
       <nav className="flex items-center gap-5 2xl:gap-8">
-        <div data-header-menu className="relative">
+        <div data-header-menu {...foodHover} className="relative">
           <div className="flex items-center">
             <Link
               href="/food-menu"
               onClick={() => menu.setActiveLink("Food Menu")}
-              onPointerEnter={onMouseHover(menu.openFoodMenu)}
               className={`whitespace-nowrap text-sm font-medium tracking-wide transition-colors ${linkClass(
                 menu.activeLink === "Food Menu",
               )}`}
@@ -59,8 +59,9 @@ export default function DesktopNav({ menu }: { menu: HeaderMenu }) {
           </div>
 
           {menu.showFoodMenu && (
-            <div className="absolute top-full left-0 z-50 mt-2 w-52 overflow-hidden rounded-2xl border border-gold/40 bg-ivory shadow-xl">
-              <div className="py-2">
+            // The padding bridges the gap under the link, so moving the mouse down to the list doesn't count as leaving
+            <div className="absolute top-full left-0 z-50 w-52 pt-2">
+              <div className="overflow-hidden rounded-2xl border border-gold/40 bg-ivory py-2 shadow-xl">
                 {menu.foodMenuItems.map((item) => (
                   <Link
                     key={item.name}
@@ -90,11 +91,10 @@ export default function DesktopNav({ menu }: { menu: HeaderMenu }) {
         ))}
       </nav>
 
-      <div data-header-menu className="relative justify-self-end">
+      <div data-header-menu {...orderHover} className="relative justify-self-end">
         <button
           type="button"
           onClick={menu.toggleOrderOnline}
-          onPointerEnter={onMouseHover(menu.openOrderOnline)}
           className="sv-btn whitespace-nowrap px-4 text-sm"
         >
           <ShoppingBag size={16} className="shrink-0 text-white" />
@@ -102,26 +102,29 @@ export default function DesktopNav({ menu }: { menu: HeaderMenu }) {
         </button>
 
         {menu.showOrderOnline && (
-          <div className="absolute top-full right-0 z-50 mt-2 w-[32rem] max-w-[calc(100vw-2rem)] overflow-hidden rounded-3xl border border-gold/40 bg-ivory shadow-xl">
-            <div className="grid gap-4 p-4 md:grid-cols-[1.1fr_1.4fr]">
-              <div className="rounded-2xl border border-gold/30 bg-cream/70 p-4">
-                <p className="sv-eyebrow mb-3">Order options</p>
-                {menu.selectedBranch ? (
-                  <OrderOptionLinks branch={menu.selectedBranch} onSelect={menu.closeOrderOnline} />
-                ) : (
-                  <p className="text-sm text-ink-muted">
-                    Select a branch on the right to show online ordering options.
-                  </p>
-                )}
-              </div>
+          // The padding bridges the gap under the button, so moving the mouse down to the panel doesn't count as leaving
+          <div className="absolute top-full right-0 z-50 w-[32rem] max-w-[calc(100vw-2rem)] pt-2">
+            <div className="overflow-hidden rounded-3xl border border-gold/40 bg-ivory shadow-xl">
+              <div className="grid gap-4 p-4 md:grid-cols-[1.1fr_1.4fr]">
+                <div className="rounded-2xl border border-gold/30 bg-cream/70 p-4">
+                  <p className="sv-eyebrow mb-3">Order options</p>
+                  {menu.selectedBranch ? (
+                    <OrderOptionLinks branch={menu.selectedBranch} onSelect={menu.closeOrderOnline} />
+                  ) : (
+                    <p className="text-sm text-ink-muted">
+                      Select a branch on the right to show online ordering options.
+                    </p>
+                  )}
+                </div>
 
-              <div>
-                <h3 className="sv-heading mb-3 text-lg">Order online from a branch</h3>
-                <OrderBranchList
-                  branches={menu.orderBranches}
-                  selectedId={menu.selectedOrderBranch}
-                  onToggle={menu.toggleOrderBranch}
-                />
+                <div>
+                  <h3 className="sv-heading mb-3 text-lg">Order online from a branch</h3>
+                  <OrderBranchList
+                    branches={menu.orderBranches}
+                    selectedId={menu.selectedOrderBranch}
+                    onToggle={menu.toggleOrderBranch}
+                  />
+                </div>
               </div>
             </div>
           </div>
