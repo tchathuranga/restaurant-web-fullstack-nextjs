@@ -105,6 +105,11 @@ export default function OurLocationsSection() {
                             key={branch._id}
                             className="sv-card w-[85%] max-w-85 flex-shrink-0 snap-start p-5 sm:p-6"
                         >
+                            {/* Branch name, with a thin gold rule separating it from the details */}
+                            <h3 className="sv-heading mb-4 border-b border-gold/30 pb-3 text-xl sm:text-2xl">
+                                {branch.name}
+                            </h3>
+
                             {/* Location */}
                             <div className="flex items-start mb-3">
                                 <MapPin className="mr-2 mt-0.5 h-5 w-5 flex-shrink-0 text-saffron" />
