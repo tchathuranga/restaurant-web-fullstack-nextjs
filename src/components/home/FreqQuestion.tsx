@@ -11,10 +11,6 @@ interface FAQItem {
 
 const faqData: FAQItem[] = [
   {
-    question: 'What are your operating hours?',
-    answer: 'We are open from 10:00 AM to 10:00 PM, Monday to Sunday.'
-  },
-  {
     question: 'Do you take reservations?',
     answer: 'Yes, you can make reservations by calling us or through our website.'
   },
