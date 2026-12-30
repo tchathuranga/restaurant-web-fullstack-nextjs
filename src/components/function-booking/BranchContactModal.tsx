@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import { Clock, MapPin, MessageCircle, Navigation, Phone, X } from "lucide-react";
 import { useBranches } from "@/hooks/useBranches";
 import { branchMapUrl, shortBranchName, telHref, whatsappHref } from "@/constants/branches";
-import { CONTACT_NUMBER } from "@/constants/footerContent";
+import { WHATSAPP_NUMBER } from "@/constants/footerContent";
 import { BranchProps } from "@/types/branch";
 
 interface BranchContactModalProps {
@@ -139,7 +139,7 @@ export default function BranchContactModal({ inquiry, onClose }: BranchContactMo
   if (!open || typeof document === "undefined") return null;
 
   const generalWhatsapp = whatsappHref(
-    CONTACT_NUMBER,
+    WHATSAPP_NUMBER,
     `${title}\n\nHello, I would like to book a function at Sri Vihar. Could you help me choose a branch?`,
   );
 
@@ -183,7 +183,7 @@ export default function BranchContactModal({ inquiry, onClose }: BranchContactMo
             <p className="text-sm text-ink">
               <span className="font-semibold">Not sure which branch?</span>{" "}
               <span className="text-ink-muted">
-                WhatsApp us on {CONTACT_NUMBER} and we&apos;ll help you choose.
+                WhatsApp us on {WHATSAPP_NUMBER} and we&apos;ll help you choose.
               </span>
             </p>
             <a

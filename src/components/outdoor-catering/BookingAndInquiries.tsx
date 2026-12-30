@@ -4,10 +4,10 @@ import { Phone, Mail, MapPin, MessageCircle } from "lucide-react";
 import Link from "next/link";
 import { useBranches } from "@/hooks/useBranches";
 import { shortBranchName, telHref, whatsappHref } from "@/constants/branches";
-import { CONTACT_NUMBER } from "@/constants/footerContent";
+import { WHATSAPP_NUMBER } from "@/constants/footerContent";
 
 const CATERING_WHATSAPP = whatsappHref(
-  CONTACT_NUMBER,
+  WHATSAPP_NUMBER,
   "Outdoor Catering Inquiry\n\nHello, I would like to ask about catering for my event.",
 );
 
@@ -138,7 +138,7 @@ export default function BookingAndInquiries() {
               className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-peacock px-5 text-sm font-semibold text-ivory transition hover:brightness-110 ${notoSans.className}`}
             >
               <MessageCircle className="h-4 w-4 shrink-0" aria-hidden />
-              Chat with us on WhatsApp ({CONTACT_NUMBER})
+              Chat with us on WhatsApp ({WHATSAPP_NUMBER})
             </a>
 
           </div>
